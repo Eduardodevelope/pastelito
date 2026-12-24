@@ -81,6 +81,12 @@ a{color:var(--acc);font-weight:600}
 .mdl{max-width:420px;width:100%;text-align:center;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
 .mdl h2{margin:0 0 8px;font-size:26px}.mdl .from{font-weight:700;color:var(--acc)}.mdl .body{font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}
 .candle.out{cursor:pointer}
+.ipv{text-align:center;margin:12px 0 4px}.ipv svg{width:auto;height:120px;margin:0 auto;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.gift .lid,.gift .gbody{transform-box:fill-box}
+.gift .lid{transform-origin:0 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.gift.out .lid{transform:translate(12px,-16px) rotate(-30deg)}
+.gift.ready .gbody,.gift.ready .lid{animation:hop 1.3s ease-in-out infinite}
+@keyframes hop{50%{translate:0 -3px}}
 </style>
 </head>
 <body>
@@ -200,9 +206,13 @@ function cakeSVG(st,cs){
   const rxT=W[st.tiers-1]/2,ytT=base-st.tiers*H;
   if(st.top!=="ninguno"){const it=[];for(let k=0;k<8;k++){const a=k*Math.PI/4+.4;it.push([160+(rxT-15)*Math.cos(a),ytT+(ry-4)*Math.sin(a)])}
     it.sort((a,b)=>a[1]-b[1]).forEach(p=>o+=`<g transform="translate(${p[0].toFixed(1)} ${(p[1]-4).toFixed(1)})">${TP[st.top]}</g>`)}
-  const n=cs.length,ch=n>14?20:n>6?26:32,cw=n>14?4:6;
-  cs.map((c,i)=>{const r=n===1?0:Math.sqrt((i+.5)/n),a=i*2.4;return{i,c,x:160+rxT*.62*r*Math.cos(a),y:ytT+ry*.5*r*Math.sin(a)}}).sort((a,b)=>a.y-b.y).forEach(p=>{
-    o+=`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><g class="candle${p.c.ready&&!p.c.read?" ready":""}${p.c.read?" out":""}" data-i="${p.i}" style="animation-delay:${(.5+p.i*.07).toFixed(2)}s"><ellipse cy="1" rx="${cw}" ry="2" fill="#0003"/><rect x="${-cw/2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="${CANDLE[(p.c.c|0)%5]}"/><rect x="${-cw/2+1}" y="${-ch}" width="1.3" height="${ch}" fill="#fff" opacity=".4"/><path d="M0 ${-ch}v-3" stroke="#333" stroke-width="1.2"/><path class="flame" d="M0 ${-ch-20}q${cw+3} 10 0 17q${-cw-3} -7 0 -17z" fill="#ffb703"/><rect x="-8" y="${-ch-24}" width="16" height="${ch+26}" fill="transparent"/></g></g>`});
+  const cd=cs.map((c,i)=>({c,i})).filter(p=>p.c.kind!=="gift"),gf=cs.map((c,i)=>({c,i})).filter(p=>p.c.kind==="gift");
+  const n=cd.length,ch=n>14?20:n>6?26:32,cw=n>14?4:6,GX=[40,280,68,252,96,224,124,196];
+  gf.forEach((p,k)=>{const g=p.c,gx=GX[k%8]+(k>=8?(k%2?12:-12):0),gy=base+22-(k>=8?10:0);
+    o+=`<g transform="translate(${gx} ${gy})"><g class="candle gift${g.ready&&!g.read?" ready":""}${g.read?" out":""}" data-i="${p.i}" style="animation-delay:${(.4+p.i*.07).toFixed(2)}s"><g class="gbody"><ellipse cy="1" rx="16" ry="3" fill="#0003"/><rect x="-12" y="-20" width="24" height="20" rx="2" fill="${g.box}"/><rect x="-12" y="-20" width="24" height="20" rx="2" fill="#000" opacity=".08"/><rect x="-3" y="-20" width="6" height="20" fill="${g.rib}"/><rect x="-12" y="-12" width="24" height="5" fill="${g.rib}" opacity=".9"/></g><g class="lid"><rect x="-14" y="-26" width="28" height="7" rx="2" fill="${g.box}"/><rect x="-14" y="-26" width="28" height="7" rx="2" fill="#fff" opacity=".18"/><rect x="-3" y="-26" width="6" height="7" fill="${g.rib}"/><path d="M0-26C-11-38-17-27 0-26ZM0-26C11-38 17-27 0-26Z" fill="${g.rib}" stroke="#0002" stroke-width=".6"/></g><rect x="-16" y="-40" width="32" height="44" fill="transparent"/></g></g>`});
+  cd.map((q,j)=>{const r=n===1?0:Math.sqrt((j+.5)/n),a=j*2.4;return{i:q.i,c:q.c,x:160+rxT*.62*r*Math.cos(a),y:ytT+ry*.5*r*Math.sin(a)}}).sort((a,b)=>a.y-b.y).forEach(p=>{
+    const pt=p.c.pat==="rayas"?`<path d="M${-cw/2} ${-ch*.85}l${cw} -3M${-cw/2} ${-ch*.6}l${cw} -3M${-cw/2} ${-ch*.35}l${cw} -3M${-cw/2} ${-ch*.1}l${cw} -3" stroke="#fff" stroke-width="1.5" opacity=".75"/>`:p.c.pat==="puntos"?[.8,.55,.3].map(f=>`<circle cy="${-ch*f}" r="1" fill="#fff" opacity=".85"/>`).join(""):"";
+    o+=`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><g class="candle${p.c.ready&&!p.c.read?" ready":""}${p.c.read?" out":""}" data-i="${p.i}" style="animation-delay:${(.5+p.i*.07).toFixed(2)}s"><ellipse cy="1" rx="${cw}" ry="2" fill="#0003"/><rect x="${-cw/2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="${p.c.hex||CANDLE[(p.c.c|0)%5]}"/><rect x="${-cw/2+1}" y="${-ch}" width="1.3" height="${ch}" fill="#fff" opacity=".4"/>${pt}<path d="M0 ${-ch}v-3" stroke="#333" stroke-width="1.2"/><path class="flame" d="M0 ${-ch-20}q${cw+3} 10 0 17q${-cw-3} -7 0 -17z" fill="#ffb703"/><rect x="-8" y="${-ch-24}" width="16" height="${ch+26}" fill="transparent"/></g></g>`});
   return o+"</svg>";
 }
 
@@ -214,13 +224,13 @@ function modal(kids,btns){const ov=h("div",{class:"ov"}),close=()=>ov.remove();
 // ===== inicio =====
 function landing(){
   const rs=()=>clean({tiers:1+Math.random()*3|0,sponge:rp(SPONGE),frost:rp(FROST),fstyle:rp(FST)[0],deco:rp(DEC)[0],dcol:rp(DECO),top:rp(TOP)[0],sprinkles:Math.random()>.4,text:rp(["¡Feliz cumple!","Te quiero","Felicidades","Eres genial"])});
-  const hero=h("div",{class:"hero"}),demo=[{c:0},{c:1},{c:3},{c:2}],draw=()=>hero.innerHTML=cakeSVG(rs(),demo);draw();tm=setInterval(draw,3400);
+  const hero=h("div",{class:"hero"}),demo=[{c:0},{c:1},{c:3},{c:2},{kind:"gift",box:"#e2557f",rib:"#ffd47a"},{kind:"gift",box:"#3d9bd9",rib:"#ffffff"},{kind:"gift",box:"#5cb85c",rib:"#ffffff"}],draw=()=>hero.innerHTML=cakeSVG(rs(),demo);draw();tm=setInterval(draw,3400);
   const inp=h("input",{placeholder:"Tu código de acceso",maxlength:12,style:"text-transform:uppercase;text-align:center;letter-spacing:3px"}),err=h("p",{class:"err"});
   const box=h("div",{class:"card hide"},[h("label",{},["Escribe el código que recibiste al crear tu pastel"]),inp,h("div",{style:"margin-top:12px"},[h("button",{onclick:async e=>{
     if(!inp.value.trim())return;e.target.disabled=true;err.textContent="";
     try{const r=await rpc("find_cake",{p_code:inp.value});if(!r){err.textContent="No encontramos ese código. Revísalo e inténtalo de nuevo.";e.target.disabled=false;return}
       store.set("code:"+r,inp.value.trim().toUpperCase());location.hash=r}catch(x){err.textContent="Error: "+x.message;e.target.disabled=false}}},["Ver mi pastel 🎂"])]),err]);
-  app.replaceChildren(h("h1",{style:"text-align:center;font-size:42px"},["🎂 Pastelito"]),h("p",{class:"sub",style:"text-align:center"},["El pastel de cumpleaños donde tus seres queridos dejan velitas con mensajes secretos que solo puedes leer el día de tu cumpleaños."]),hero,
+  app.replaceChildren(h("h1",{style:"text-align:center;font-size:42px"},["🎂 Pastelito"]),h("p",{class:"sub",style:"text-align:center"},["El pastel de cumpleaños donde tus seres queridos dejan velitas y regalos con mensajes secretos que solo puedes leer el día de tu cumpleaños."]),hero,
     h("button",{class:"big",onclick:()=>location.hash="crear"},["🎂 No tengo un pastel · Crear uno"]),
     h("button",{class:"big ghost",onclick:()=>{box.classList.toggle("hide");inp.focus()}},["🔑 Ya tengo mi código"]),box);
 }
@@ -230,7 +240,7 @@ function creator(){
   const st={name:"",date:"",tiers:2,sponge:SPONGE[0],frost:FROST[0],fstyle:"gotas",deco:"perlas",dcol:"#ffffff",top:"cerezas",sprinkles:true,text:"¡Feliz cumple!",scene:"rosa"};
   const t=new Date(),iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
   let tab=0;const pv=h("div",{class:"card pv still"}),ttl=h("h1",{},["Tu pastel"]),stepper=h("div",{class:"stepper"}),body=h("div"),err=h("p",{class:"err"});
-  const draw=()=>{pv.innerHTML=cakeSVG(clean(st),[{c:0},{c:1},{c:2}]);applyScene(st.scene);pv.classList.remove("bump");void pv.offsetWidth;pv.classList.add("bump")};
+  const draw=()=>{pv.innerHTML=cakeSVG(clean(st),[{c:0},{c:1},{c:2},{kind:"gift",box:"#e2557f",rib:"#ffd47a"},{kind:"gift",box:"#3d9bd9",rib:"#ffffff"}]);applyScene(st.scene);pv.classList.remove("bump");void pv.offsetWidth;pv.classList.add("bump")};
   const set=(k,v)=>{st[k]=v;draw()};
   const chips=(k,list)=>{const box=h("div",{class:"chips"});list.forEach(([v,l])=>{const b=h("button",{class:"chip"+(st[k]===v?" on":""),onclick:()=>{set(k,v);[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on")}},[l]);box.appendChild(b)});return box};
   const colors=(k,pal)=>{const box=h("div",{class:"row"}),mark=()=>[...box.querySelectorAll(".sw")].forEach(x=>x.classList.toggle("on",x.dataset.c===st[k]));
@@ -257,6 +267,33 @@ function creator(){
   app.replaceChildren(h("a",{href:"#",style:"text-decoration:none"},["← Inicio"]),ttl,pv,stepper,body,err);draw();render();
 }
 
+// ===== velitas y regalos =====
+const IPAL=[...CANDLE,"#ffffff"];
+const norm=(m,ready)=>{const t=m.style||{};return m.kind==="gift"?{kind:"gift",box:hex(t.box,"#e2557f"),rib:hex(t.rib,"#ffd47a"),read:!!m.read,ready}:{kind:"candle",hex:hex(t.hex,CANDLE[(m.color|0)%5]),pat:["liso","rayas","puntos"].includes(t.pat)?t.pat:"liso",read:!!m.read,ready}};
+function itemSVG(f){
+  if(f.kind==="gift")return `<svg viewBox="-30 -64 60 70"><ellipse cy="2" rx="26" ry="4" fill="#0003"/><rect x="-20" y="-32" width="40" height="32" rx="3" fill="${f.box}"/><rect x="-5" y="-32" width="10" height="32" fill="${f.rib}"/><rect x="-20" y="-20" width="40" height="8" fill="${f.rib}" opacity=".9"/><rect x="-23" y="-42" width="46" height="11" rx="3" fill="${f.box}"/><rect x="-23" y="-42" width="46" height="11" rx="3" fill="#fff" opacity=".2"/><rect x="-5" y="-42" width="10" height="11" fill="${f.rib}"/><path d="M0-42C-18-62-28-44 0-42ZM0-42C18-62 28-44 0-42Z" fill="${f.rib}" stroke="#0002"/></svg>`;
+  const pt=f.pat==="rayas"?[50,36,22,8].map(y=>`<path d="M-7 ${-y}l14 -5" stroke="#fff" stroke-width="3" opacity=".75"/>`).join(""):f.pat==="puntos"?[48,32,16].map(y=>`<circle cy="${-y}" r="2.2" fill="#fff" opacity=".85"/>`).join(""):"";
+  return `<svg viewBox="-24 -90 48 94"><ellipse cy="2" rx="16" ry="3" fill="#0003"/><rect x="-7" y="-60" width="14" height="60" rx="3" fill="${f.hex}"/><rect x="-4" y="-60" width="3" height="60" fill="#fff" opacity=".4"/>${pt}<path d="M0-60v-6" stroke="#333" stroke-width="2"/><path class="flame" d="M0-88q10 14 0 26q-10-12 0-26z" fill="#ffb703"/></svg>`}
+function mkChips(o,k,list,cb){const box=h("div",{class:"chips"});list.forEach(([v,l])=>{const b=h("button",{class:"chip"+(o[k]===v?" on":""),onclick:()=>{o[k]=v;[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");cb()}},[l]);box.appendChild(b)});return box}
+function mkColors(o,k,pal,cb){const box=h("div",{class:"row"}),mark=()=>[...box.querySelectorAll(".sw")].forEach(x=>x.classList.toggle("on",x.dataset.c===o[k]));
+  pal.forEach(c=>box.appendChild(h("button",{class:"sw","data-c":c,style:"background:"+c,"aria-label":c,onclick:()=>{o[k]=c;mark();cb()}})));
+  box.appendChild(h("input",{type:"color",class:"cpick",value:o[k],"aria-label":"Color personalizado",oninput:e=>{o[k]=e.target.value;mark();cb()}}));mark();return box}
+function giftForm(id,c){
+  const f={kind:"candle",hex:CANDLE[0],pat:"liso",box:"#e2557f",rib:"#ffd47a"},L=x=>h("label",{},[x]);
+  const pv=h("div",{class:"ipv"}),opts=h("div"),msg=h("p",{class:"err"});
+  const from=h("input",{placeholder:"Tu nombre",maxlength:24}),text=h("textarea",{rows:4,placeholder:"Escribe lo que quieras decirle…",maxlength:280});
+  const send=h("button",{onclick:async()=>{
+    if(!from.value.trim()||!text.value.trim()){msg.textContent="Falta tu nombre o tu mensaje.";return}
+    send.disabled=true;msg.textContent="";
+    try{await rpc("add_candle",{p_cake:id,p_author:from.value,p_body:text.value,p_kind:f.kind,p_style:f.kind==="gift"?{box:f.box,rib:f.rib}:{hex:f.hex,pat:f.pat}});
+      await load(id);scrollTo({top:0,behavior:"smooth"});burst(innerWidth/2,innerHeight/3,100);
+      app.prepend(h("div",{class:"card"},[f.kind==="gift"?"🎁 ¡Listo! Tu regalo ya está junto al pastel de "+c.name+". Solo podrá abrirlo el día de su cumpleaños.":"🕯️ ¡Listo! Tu velita ya está en el pastel de "+c.name+". Solo podrá leerla el día de su cumpleaños."]))}
+    catch(e){msg.textContent="No se pudo enviar: "+e.message;send.disabled=false}}},[""]);
+  const R=()=>{pv.innerHTML=itemSVG(f);send.textContent=f.kind==="gift"?"Dejar regalo 🎁":"Poner velita 🕯️";
+    opts.replaceChildren(...(f.kind==="gift"?[L("Color de la caja"),mkColors(f,"box",IPAL,R),L("Color del moño"),mkColors(f,"rib",IPAL,R)]:[L("Color de la velita"),mkColors(f,"hex",IPAL,R),L("Diseño"),mkChips(f,"pat",[["liso","Liso"],["rayas","Rayas"],["puntos","Puntos"]],R)]))};
+  const card=h("div",{class:"card"},[h("b",{},["Deja una sorpresa para "+c.name]),h("p",{class:"sub"},["Elige qué quieres dejar en su pastel y personalízalo."]),mkChips(f,"kind",[["candle","🕯️ Velita"],["gift","🎁 Regalo"]],R),pv,opts,L("Tu nombre (para que "+c.name+" sepa quién la dejó)"),from,L("Tu mensaje"),text,h("div",{style:"margin-top:14px"},[send]),msg]);
+  R();return card}
+
 // ===== ver pastel (invitado o dueño) =====
 async function load(id){
   app.replaceChildren(h("p",{class:"sub"},["Cargando…"]));
@@ -270,7 +307,7 @@ async function load(id){
 }
 function congrats(){
   rain();setTimeout(rain,1500);
-  modal([h("h2",{},["🎉 ¡Felicidades, "+S.cake.name+"!"]),h("p",{class:"body"},["Leíste todas tus velitas. Cada una es un cariño que alguien guardó solo para ti en tu día. Que este año sea tan bonito como tu pastel."]),h("p",{class:"sub"},["Con cariño, Pastelito 🎂"])],[["Cerrar 💖"]]);
+  modal([h("h2",{},["🎉 ¡Felicidades, "+S.cake.name+"!"]),h("p",{class:"body"},["Abriste todas tus sorpresas. Cada una es un cariño que alguien guardó solo para ti en tu día. Que este año sea tan bonito como tu pastel."]),h("p",{class:"sub"},["Con cariño, Pastelito 🎂"])],[["Cerrar 💖"]]);
 }
 function openCandle(i,ev){
   const m=S.msgs&&S.msgs[i];if(!m)return;
@@ -279,12 +316,12 @@ function openCandle(i,ev){
   if(!m.read){m.read=true;rpc("mark_read",{p_cake:S.id,p_code:S.code,p_candle:m.id}).catch(()=>{});if(g){g.classList.add("out");g.classList.remove("ready")}cnt()}
   const after=()=>{if(S.msgs.every(x=>x.read)&&!S.done){S.done=true;setTimeout(congrats,350)}};
   const nxt=S.msgs.findIndex(x=>!x.read);
-  modal([h("div",{class:"from"},["💌 De: "+m.author]),h("p",{class:"body"},[m.body])],[["Cerrar",after,1]].concat(nxt>=0?[["Siguiente vela ▶",()=>openCandle(nxt)]]:[]));
+  modal([h("div",{class:"from"},[(m.kind==="gift"?"🎁 Regalo de: ":"💌 De: ")+m.author]),h("p",{class:"body"},[m.body])],[["Cerrar",after,1]].concat(nxt>=0?[["Siguiente ▶",()=>openCandle(nxt)]]:[]));
 }
 function cnt(){const e=document.getElementById("cnt");if(e&&S.msgs)e.textContent="Leídas "+S.msgs.filter(x=>x.read).length+" de "+S.msgs.length}
 function view(){
   const c=S.cake,id=S.id,open=isOpen(c),d=days(c),owner=!!S.code,live=owner&&open&&S.msgs;
-  const cs=live?S.msgs.map(m=>({c:m.color,read:m.read,ready:true})):(c.colors||[]).map(x=>({c:x}));
+  const cs=live?S.msgs.map(m=>norm(m,true)):(c.items||(c.colors||[]).map(x=>({color:x}))).map(x=>norm(x,false));
   const wrap=h("div",{class:"hero"});wrap.innerHTML=cakeSVG(S.st,cs);
   if(live)wrap.querySelectorAll("[data-i]").forEach(g=>g.onclick=ev=>openCandle(+g.dataset.i,ev));
   const fresh=S.freshId===id?S.fresh:null,kids=[];
@@ -292,27 +329,21 @@ function view(){
     h("small",{},["Con este código entrarás a abrir tus velitas desde cualquier dispositivo. Guárdalo y no lo compartas. A tus amigos mándales solo el enlace."]),
     h("div",{style:"margin-top:10px"},[h("button",{class:"ghost",onclick:e=>{navigator.clipboard&&navigator.clipboard.writeText(fresh).then(()=>e.target.textContent="¡Código copiado!")}},["Copiar código"])])]));
   if(owner){
-    if(!open)kids.push(h("div",{class:"card"},[h("b",{},["🔒 "+c.candles+(c.candles===1?" velita sellada":" velitas selladas")]),h("p",{class:"sub"},["Podrás abrirlas el "+c.birthday+". ¡No se vale espiar!"]),
+    if(!open)kids.push(h("div",{class:"card"},[h("b",{},["🔒 "+c.candles+(c.candles===1?" sorpresa sellada":" sorpresas selladas")]),h("p",{class:"sub"},["Podrás abrirlas el "+c.birthday+". ¡No se vale espiar!"]),
       h("button",{class:"ghost",onclick:e=>e.target.textContent="🔑 "+S.code},["🔑 Ver mi código"])]));
-    else if(live)kids.push(h("div",{class:"card"},[h("p",{class:"sub",id:"cnt"}),h("p",{class:"sub"},[S.msgs.length?"Toca una velita para leer su mensaje. Las velitas no desaparecen, puedes releerlas cuando quieras.":"Aún nadie dejó velitas."]),
-      S.msgs.length?h("button",{onclick:()=>{const n=S.msgs.findIndex(x=>!x.read);n>=0?openCandle(n):congrats()}},[S.msgs.every(x=>x.read)?"🎊 Ver felicitación":"💌 Abrir siguiente velita"]):h("span")]));
+    else if(live)kids.push(h("div",{class:"card"},[h("p",{class:"sub",id:"cnt"}),h("p",{class:"sub"},[S.msgs.length?"Toca una velita o un regalo para leer su mensaje. No desaparecen: puedes releerlos cuando quieras.":"Aún nadie dejó velitas."]),
+      S.msgs.length?h("button",{onclick:()=>{const n=S.msgs.findIndex(x=>!x.read);n>=0?openCandle(n):congrats()}},[S.msgs.every(x=>x.read)?"🎊 Ver felicitación":"💌 Abrir siguiente sorpresa"]):h("span")]));
   }else{
-    if(d<0)kids.push(h("div",{class:"card"},["Este cumpleaños ya pasó, ya no se pueden poner velitas."]));
-    else{let col=0;const from=h("input",{placeholder:"Tu nombre",maxlength:24}),text=h("textarea",{rows:3,placeholder:"Escribe tu mensaje secreto…",maxlength:280}),msg=h("p",{class:"err"});
-      const send=h("button",{onclick:async()=>{
-        if(!from.value.trim()||!text.value.trim()){msg.textContent="Falta tu nombre o el mensaje.";return}
-        send.disabled=true;msg.textContent="";
-        try{await rpc("add_candle",{p_cake:id,p_author:from.value,p_body:text.value,p_color:col});await load(id);burst(innerWidth/2,innerHeight/2.5,90);
-          app.prepend(h("div",{class:"card"},["✅ ¡Vela puesta! Nadie podrá leerla hasta el cumpleaños."]))}
-        catch(e){msg.textContent="No se pudo enviar: "+e.message;send.disabled=false}}},["Poner velita 🕯️"]);
-      kids.push(h("div",{class:"card"},[h("b",{},["Deja una velita con un mensaje"]),h("label",{},["Tu firma"]),from,h("label",{},["Tu mensaje"]),text,h("label",{},["Color de la velita"]),swatches(CANDLE,i=>col=i),h("div",{style:"margin-top:14px"},[send]),msg]),
-        h("small",{},["Tu mensaje queda oculto hasta el cumpleaños: ni "+c.name+" puede leerlo antes."]));}
-    const code=h("input",{placeholder:"Código de acceso",maxlength:12,style:"text-transform:uppercase"}),e2=h("p",{class:"err"});
-    kids.push(h("div",{class:"card"},[h("b",{},["¿Es tu pastel?"]),h("label",{},["Ingresa tu código para abrir tus velitas"]),code,h("div",{style:"margin-top:10px"},[h("button",{class:"ghost",onclick:async()=>{
-      try{const r=await rpc("find_cake",{p_code:code.value});if(r===id){store.set("code:"+id,code.value.trim().toUpperCase());load(id)}else e2.textContent="Ese código no es de este pastel."}catch(x){e2.textContent=x.message}}},["Entrar"])]),e2]));
+    if(d<0)kids.push(h("div",{class:"card"},["Este cumpleaños ya pasó, ya no se pueden dejar sorpresas."]));
+    else kids.push(giftForm(id,c),h("small",{},["Tu mensaje queda oculto hasta el cumpleaños: ni "+c.name+" puede leerlo antes."]));
+    kids.push(h("p",{},[h("a",{href:"#",style:"font-size:13px;color:var(--mute)"},["¿Eres "+c.name+"? Entra con tu código"])]));
   }
-  const share=h("button",{class:"ghost",onclick:()=>{const u=location.origin+location.pathname+"#"+id;(navigator.share?navigator.share({title:"Pastel de "+c.name,url:u}):navigator.clipboard.writeText(u).then(()=>share.textContent="¡Enlace copiado!")).catch(()=>{})}},["📤 Compartir enlace"]);
-  const status=open?"🎉 ¡Es el día! Las velitas ya se pueden abrir.":d===1?"Falta 1 día para abrir las velitas":"Faltan "+d+" días para abrir las velitas";
+  const share=h("button",{class:"ghost",onclick:()=>{
+    if(!/^https?:$/.test(location.protocol)){share.textContent="⚠️ Primero sube la app a internet (GitHub Pages) para tener un enlace";return}
+    const u=location.href.split("#")[0]+"#"+id,mobile=/Android|iPhone|iPad/i.test(navigator.userAgent);
+    const copy=()=>navigator.clipboard.writeText(u).then(()=>share.textContent="¡Enlace copiado!",()=>share.textContent=u);
+    try{mobile&&navigator.share?navigator.share({title:"Pastel de "+c.name,url:u}).catch(()=>{}):copy()}catch(e){copy()}}},["📤 Compartir enlace"]);
+  const status=open?"🎉 ¡Es el día! Las sorpresas ya se pueden abrir.":d===1?"Falta 1 día para abrir las sorpresas":"Faltan "+d+" días para abrir las sorpresas";
   app.replaceChildren(h("a",{href:"#",style:"text-decoration:none"},["← Inicio"]),h("h1",{},["Pastel de "+c.name]),h("p",{class:"count"},[status]),wrap,...kids,h("div",{style:"margin-top:16px"},[share]));
   cnt();
   const ck=id+(fresh?"f":"")+(open&&owner?"o":"");if((fresh||(open&&owner))&&S.cel!==ck){S.cel=ck;setTimeout(rain,600)}
