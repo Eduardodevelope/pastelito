@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pastelito · tu pastel de cumpleaños virtual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<style>
+:root{--bg:#fff7f0;--card:#fff;--ink:#3b2430;--mute:#8a6a78;--acc:#e2557f;--line:#f1d9df;--plate:#e9dbe0}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1318;--card:#2a1b23;--ink:#f7e6ec;--mute:#b79aa6;--acc:#ff7aa2;--line:#43303a;--plate:#3a2a33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.on{outline:3px solid var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;flex:none;border:2px solid var(--card)}
+.tabs{display:flex;gap:8px;margin-top:8px}.tabs button{flex:1}
+.count{text-align:center;color:var(--mute);margin:0}
+svg{width:100%;height:auto;display:block}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s infinite alternate ease-in-out}
+@keyframes fl{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+.candle.ready{cursor:pointer}.out .flame{display:none}
+.msg{border-left:4px solid var(--acc)}.msg b{display:block}
+.code{font:700 28px/1 ui-monospace,Menlo,monospace;letter-spacing:4px;text-align:center;padding:14px;border:2px dashed var(--acc);border-radius:12px;margin:10px 0}
+small,.err{color:var(--mute)}.err{color:#d33}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ====== CONFIGURA ESTAS DOS LÍNEAS (Supabase > Project Settings > API) ======
+const SUPABASE_URL = "https://jytlebusbiruecsyligh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_r3M-043h53Ao4PXikuHDgA_OaXYuZp3";
+// ============================================================================
+
+const COLORS = ["#f6a6bf","#ffd47a","#a8dcc9","#b9b3f2","#ffffff"];
+const CANDLE = ["#e2557f","#3d9bd9","#f2b632","#5cb85c","#9b59b6"];
+const app = document.getElementById("app");
+const S = { id:null, cake:null, role:"guest", msgs:null, opened:{}, fresh:null, busy:false };
+
+async function rpc(fn, args){
+  const headers = {"Content-Type":"application/json", apikey:SUPABASE_KEY};
+  if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + SUPABASE_KEY;
+  const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {method:"POST", headers, body:JSON.stringify(args)});
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && j.message) || "Error de red");
+  return j;
+}
+const store = {
+  get:k => { try { return localStorage.getItem("pastelito:" + k) } catch(e){ return null } },
+  set:(k,v) => { try { localStorage.setItem("pastelito:" + k, v) } catch(e){} },
+  del:k => { try { localStorage.removeItem("pastelito:" + k) } catch(e){} }
+};
+function h(t, a, k){
+  const e = document.createElement(t);
+  for (const x in a || {}) { if (x === "class") e.className = a[x]; else if (x.startsWith("on")) e[x] = a[x]; else e.setAttribute(x, a[x]); }
+  (k || []).forEach(c => e.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
+  return e;
+}
+const days = c => Math.round((new Date(c.birthday + "T00:00:00") - new Date(c.today + "T00:00:00")) / 864e5);
+const isOpen = c => days(c) <= 0;
+const el = (t, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", t); for (const x in a) e.setAttribute(x, a[x]); return e; };
+function swatches(list, onPick){
+  const box = h("div", {class:"row"});
+  list.forEach((c, i) => { const b = h("button", {class:"sw" + (i === 0 ? " on" : ""), style:"background:" + c, "aria-label":"Color " + (i + 1),
+    onclick:() => { [...box.children].forEach(x => x.classList.remove("on")); b.classList.add("on"); onPick(i) }}); box.appendChild(b); });
+  return box;
+}
+
+function home(){
+  let ci = 0;
+  const name = h("input", {placeholder:"Ej. Sofía", maxlength:24}), date = h("input", {type:"date"}), err = h("p", {class:"err"});
+  const go = h("button", {onclick: async () => {
+    if (!name.value.trim() || !date.value) { err.textContent = "Escribe un nombre y elige la fecha."; return }
+    go.disabled = true; err.textContent = "";
+    try {
+      const r = await rpc("create_cake", {p_name:name.value, p_birthday:date.value, p_color:COLORS[ci]});
+      store.set("code:" + r.id, r.owner_code); S.fresh = r.owner_code; location.hash = r.id;
+    } catch(e){ err.textContent = "No se pudo crear: " + e.message; go.disabled = false }
+  }}, ["Crear mi pastel"]);
+  app.replaceChildren(h("h1", {}, ["🎂 Pastelito"]),
+    h("p", {class:"sub"}, ["Crea tu pastel y deja que tus amigos pongan velas con mensajes secretos. Solo se pueden leer el día del cumpleaños."]),
+    h("div", {class:"card"}, [h("label", {}, ["Nombre o apodo"]), name, h("label", {}, ["Fecha del cumpleaños"]), date,
+      h("label", {}, ["Color del betún"]), swatches(COLORS, i => ci = i), h("div", {style:"margin-top:16px"}, [go]), err]));
+}
+
+function cakeSvg(c, msgs){
+  const n = c.candles, open = isOpen(c), s = el("svg", {viewBox:"0 0 320 290", role:"img", "aria-label":"Pastel con " + n + " velas"});
+  const add = (t, a) => { const e = el(t, a); s.appendChild(e); return e };
+  add("ellipse", {cx:160, cy:262, rx:150, ry:20, fill:"var(--plate)"});
+  add("rect", {x:40, y:190, width:240, height:70, rx:10, fill:"#c98a6b"});
+  add("rect", {x:40, y:190, width:240, height:26, rx:10, fill:c.color});
+  add("rect", {x:80, y:120, width:160, height:72, rx:10, fill:"#d9a07f"});
+  add("rect", {x:80, y:120, width:160, height:24, rx:10, fill:c.color});
+  [58,100,150,200,245].forEach((x, i) => add("circle", {cx:x, cy:216 + (i % 2) * 6, r:8, fill:c.color}));
+  [100,140,180,220].forEach((x, i) => add("circle", {cx:x, cy:144 + (i % 2) * 5, r:6, fill:c.color}));
+  const show = Math.min(n, 12), note = h("div");
+  for (let i = 0; i < show; i++) {
+    const row = i < 6 ? 0 : 1, per = row ? show - 6 : Math.min(show, 6), idx = row ? i - 6 : i;
+    const x = per === 1 ? 160 : 105 + idx * (110 / (per - 1)), y = row ? 132 : 116;
+    const m = msgs && msgs[i], g = el("g", {class:"candle" + (m ? " ready" : "") + (S.opened[i] ? " out" : "")});
+    g.appendChild(el("rect", {x:x - 4, y:y - 30, width:8, height:30, rx:2, fill:CANDLE[(m ? m.color : i) % 5]}));
+    g.appendChild(el("path", {class:"flame", d:`M${x},${y - 52} q8,12 0,22 q-8,-10 0,-22z`, fill:"#ffb703"}));
+    if (m) g.onclick = () => { S.opened[i] = true; g.classList.add("out"); note.replaceChildren(msgBox(m)) };
+    s.appendChild(g);
+  }
+  if (n > 12) { const t = el("text", {x:160, y:100, "text-anchor":"middle", fill:"var(--mute)", "font-size":"13"}); t.textContent = "+" + (n - 12) + " velas más"; s.appendChild(t) }
+  return [s, note];
+}
+const msgBox = m => h("div", {class:"card msg"}, [h("b", {}, ["De: " + m.author]), h("span", {}, [m.body])]);
+
+async function load(id){
+  app.replaceChildren(h("p", {class:"sub"}, ["Cargando…"]));
+  try {
+    S.cake = await rpc("get_cake", {p_id:id});
+    if (!S.cake) { app.replaceChildren(h("h1", {}, ["Pastel no encontrado"]), h("a", {href:"#"}, ["← Crear uno nuevo"])); return }
+    S.id = id; S.msgs = null; S.opened = {};
+    S.role = store.get("code:" + id) ? "owner" : "guest";
+    if (S.role === "owner" && isOpen(S.cake)) await loadMsgs();
+    view();
+  } catch(e){ app.replaceChildren(h("p", {class:"err"}, ["Error: " + e.message]), h("a", {href:"#"}, ["← Inicio"])) }
+}
+async function loadMsgs(){
+  try { S.msgs = await rpc("get_candles", {p_cake:S.id, p_code:store.get("code:" + S.id)}) }
+  catch(e){ if (/bad_code/.test(e.message)) { store.del("code:" + S.id); S.role = "guest" } }
+}
+
+function view(){
+  const c = S.cake, open = isOpen(c), d = days(c), id = S.id;
+  const [svg, note] = cakeSvg(c, S.role === "owner" ? S.msgs : null);
+  const status = open ? "🎉 ¡Es el día! Las velas ya se pueden abrir." : d === 1 ? "Falta 1 día para abrir las velas." : "Faltan " + d + " días para abrir las velas.";
+  const tabs = h("div", {class:"tabs"}, [
+    h("button", {class:S.role === "guest" ? "" : "ghost", onclick:() => { S.role = "guest"; view() }}, ["Soy invitado"]),
+    h("button", {class:S.role === "owner" ? "" : "ghost", onclick: async () => { S.role = "owner"; if (store.get("code:" + id) && open && !S.msgs) await loadMsgs(); view() }}, ["Soy " + c.name])]);
+  const body = h("div");
+
+  if (S.fresh) body.appendChild(h("div", {class:"card"}, [h("b", {}, ["¡Pastel creado! Guarda tu código"]), h("div", {class:"code"}, [S.fresh]),
+    h("small", {}, ["Lo necesitas para abrir tus velas desde otro dispositivo. Comparte el enlace con tus amigos, no el código."])]));
+
+  if (S.role === "guest") {
+    if (d < 0) body.appendChild(h("div", {class:"card"}, ["Este cumpleaños ya pasó, ya no se pueden poner velas."]));
+    else {
+      let col = 0;
+      const from = h("input", {placeholder:"Tu nombre", maxlength:24}), text = h("textarea", {rows:3, placeholder:"Escribe tu mensaje secreto…", maxlength:280}), msg = h("p", {class:"err"});
+      const send = h("button", {onclick: async () => {
+        if (!from.value.trim() || !text.value.trim()) { msg.textContent = "Falta tu nombre o el mensaje."; return }
+        send.disabled = true; msg.textContent = "";
+        try { await rpc("add_candle", {p_cake:id, p_author:from.value, p_body:text.value, p_color:col}); S.fresh = null; await load(id);
+          app.prepend(h("div", {class:"card"}, ["✅ ¡Vela puesta! Nadie podrá leerla hasta el cumpleaños."])) }
+        catch(e){ msg.textContent = "No se pudo enviar: " + e.message; send.disabled = false }
+      }}, ["Poner vela 🕯️"]);
+      body.appendChild(h("div", {class:"card"}, [h("b", {}, ["Deja una vela con mensaje"]), h("label", {}, ["Firma"]), from, h("label", {}, ["Mensaje"]), text,
+        h("label", {}, ["Color de la vela"]), swatches(CANDLE, i => col = i), h("div", {style:"margin-top:14px"}, [send]), msg]));
+      body.appendChild(h("small", {}, ["Tu mensaje queda oculto hasta el cumpleaños: ni " + c.name + " puede leerlo antes."]));
+    }
+  } else if (!store.get("code:" + id)) {
+    const code = h("input", {placeholder:"Tu código personal", maxlength:12}), err = h("p", {class:"err"});
+    body.appendChild(h("div", {class:"card"}, [h("b", {}, ["Entrar como " + c.name]), h("label", {}, ["Código del cumpleañero"]), code,
+      h("div", {style:"margin-top:12px"}, [h("button", {onclick: async () => {
+        if (!code.value.trim()) return;
+        try { await rpc("get_candles", {p_cake:id, p_code:code.value}) } catch(e){ if (/bad_code/.test(e.message)) { err.textContent = "Código incorrecto."; return } }
+        store.set("code:" + id, code.value.trim().toUpperCase()); await load(id)
+      }}, ["Entrar"])]), err]));
+  } else if (!open) {
+    body.appendChild(h("div", {class:"card"}, [h("b", {}, [c.candles + (c.candles === 1 ? " vela sellada" : " velas selladas")]), h("p", {class:"sub"}, ["Vuelve el " + c.birthday + " para abrirlas. ¡No se vale espiar!"])]));
+  } else {
+    body.appendChild(h("p", {class:"sub"}, [c.candles ? "Toca una vela para apagarla y leer su mensaje." : "Aún no hay velas."]));
+    if (S.msgs && S.msgs.length) body.appendChild(h("button", {class:"ghost", onclick:e => { e.target.remove(); S.msgs.forEach(m => body.appendChild(msgBox(m))) }}, ["Leer todos los mensajes"]));
+  }
+
+  const share = h("button", {class:"ghost", onclick: () => { const u = location.origin + location.pathname + "#" + id;
+    (navigator.share ? navigator.share({title:"Pastel de " + c.name, url:u}) : navigator.clipboard.writeText(u).then(() => share.textContent = "¡Enlace copiado!")).catch(() => {}) }}, ["Compartir enlace"]);
+  app.replaceChildren(h("a", {href:"#", style:"color:var(--mute);text-decoration:none"}, ["← Inicio"]), h("h1", {}, ["Pastel de " + c.name]),
+    h("p", {class:"count"}, [status]), svg, note, tabs, body, h("div", {style:"margin-top:16px"}, [share]));
+}
+
+function route(){ const id = location.hash.slice(1); if (id) load(id); else home() }
+window.addEventListener("hashchange", route);
+if (SUPABASE_URL.includes("TU-PROYECTO") || SUPABASE_KEY.startsWith("TU_")) app.replaceChildren(h("h1", {}, ["Falta configurar"]), h("p", {class:"sub"}, ["Edita SUPABASE_URL y SUPABASE_KEY en index.html."]));
+else route();
+</script>
+</body>
+</html>
