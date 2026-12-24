@@ -2,96 +2,117 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Pastelito · tu pastel de cumpleaños virtual</title>
+<title>Pastelito · Pasteles de cumpleaños con mensajes secretos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<meta name="theme-color" content="#f8e9e4">
+<meta name="description" content="Diseña tu pastel de cumpleaños y comparte el enlace. Tus personas dejan velitas y regalos con mensajes que solo podrás leer el día de tu cumpleaños.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='16' width='22' height='11' rx='3' fill='%23b8456b'/%3E%3Crect x='15' y='8' width='2.4' height='8' rx='1' fill='%232d1b22'/%3E%3Cpath d='M16.2 2c2 2.6 1.6 4 0 5-1.6-1-2-2.4 0-5z' fill='%23f4a300'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#ffe0ea;--bg2:#fff0d9;--bg3:#e6deff;--ink:#3b2430;--mute:#7d5f6d;--acc:#e2557f;--acc2:#ff9a5c;--glass:rgba(255,255,255,.42);--glass-b:rgba(255,255,255,.75);--line:rgba(255,255,255,.65);--field:rgba(255,255,255,.55);--plate:rgba(255,255,255,.6);--shadow:0 12px 40px rgba(226,85,127,.2)}
-@media (prefers-color-scheme:dark){:root{--bg1:#2a1020;--bg2:#1a1030;--bg3:#0f1a2e;--ink:#f7e6ec;--mute:#c3a6b3;--acc:#ff7aa2;--acc2:#ffb067;--glass:rgba(40,24,44,.45);--glass-b:rgba(255,255,255,.16);--line:rgba(255,255,255,.14);--field:rgba(0,0,0,.28);--plate:rgba(255,255,255,.12);--shadow:0 12px 40px rgba(0,0,0,.45)}}
+:root{--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+--bg1:#f9e4e4;--bg2:#fbf1e8;--bg3:#ecdff0;--ink:#2d1b22;--mute:#7a6169;--acc:#b8456b;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.3);--card:rgba(255,255,255,.88);--line:rgba(255,255,255,.8);--edge:rgba(45,27,34,.1);--field:rgba(255,255,255,.65);--shadow:0 28px 50px -26px rgba(90,40,60,.38)}
+@media (prefers-color-scheme:dark){:root{--bg1:#1a1426;--bg2:#241a33;--bg3:#101a30;--ink:#f6e9ee;--mute:#bba3b0;--acc:#f2a7c0;--glass:rgba(255,255,255,.1);--glass2:rgba(255,255,255,.05);--card:rgba(255,255,255,.16);--line:rgba(255,255,255,.18);--edge:rgba(255,255,255,.12);--field:rgba(0,0,0,.28);--shadow:0 28px 50px -26px rgba(0,0,0,.6)}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3));background-size:220% 220%;animation:shift 16s ease-in-out infinite alternate;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+html{scroll-padding-top:env(safe-area-inset-top)}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.55 var(--sans);background:linear-gradient(140deg,var(--bg1),var(--bg2) 50%,var(--bg3));background-size:200% 200%;animation:shift 22s ease-in-out infinite alternate;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes shift{to{background-position:100% 100%}}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 12s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:320px;height:320px;background:#ff8fb1;top:-80px;left:-80px}
-.bg i:nth-child(2){width:360px;height:360px;background:#ffc27a;bottom:-100px;right:-100px;animation-delay:-5s}
-.bg i:nth-child(3){width:260px;height:260px;background:#a99bff;top:40%;left:55%;animation-delay:-9s}
-@keyframes drift{to{transform:translate(70px,-60px) scale(1.3)}}
-.float{position:absolute;bottom:-50px;opacity:.75;animation:up linear infinite}
-@keyframes up{to{transform:translateY(-115vh) rotate(30deg)}}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:20px 16px 56px}
-main>*{animation:rise .7s cubic-bezier(.2,.9,.3,1.1) both}
-main>:nth-child(2){animation-delay:.07s}main>:nth-child(3){animation-delay:.14s}main>:nth-child(4){animation-delay:.21s}main>:nth-child(5){animation-delay:.28s}main>:nth-child(n+6){animation-delay:.35s}
-@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.96)}}
-@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{transform:scale(1.08) rotate(2deg)}}
-h1{font-size:34px;line-height:1.1;margin:10px 0 6px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .7s both,sheen 5s linear infinite}
-@keyframes sheen{to{background-position:200% 0}}
-.sub{color:var(--mute);margin:0 0 16px}
-.card{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-b);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-2px)}
-label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
-input,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;outline:0;transition:box-shadow .25s,border-color .25s,transform .25s}
-input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(226,85,127,.22);transform:translateY(-1px)}
-button{position:relative;overflow:hidden;font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:700;box-shadow:0 8px 22px rgba(226,85,127,.35);transition:transform .2s,box-shadow .2s}
-button::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
-button:hover::after{left:130%;transition:left .7s}
-button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 28px rgba(226,85,127,.45)}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.55;cursor:wait}
-button.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.sw{width:36px;height:36px;border-radius:50%;padding:0;flex:none;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.sw:hover{transform:scale(1.2)}.sw::after{display:none}
-.sw.on{transform:scale(1.18);outline:3px solid var(--acc);outline-offset:2px}
-.tabs{display:flex;gap:8px;margin-top:10px}.tabs button{flex:1}
-.count{display:table;margin:8px auto;padding:7px 16px;border-radius:99px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);font-weight:600;font-size:14px;text-align:center}
-svg.cake{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 22px 22px rgba(226,85,127,.32));animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
-svg{width:100%;height:auto;display:block}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:340px;height:340px;background:var(--acc);opacity:.22;top:-110px;left:-90px}
+.bg i:nth-child(2){width:380px;height:380px;background:#f1bf72;opacity:.3;bottom:-130px;right:-110px;animation-delay:-6s}
+.bg i:nth-child(3){width:280px;height:280px;background:#8fb0ff;opacity:.22;top:42%;left:58%;animation-delay:-10s}
+@keyframes drift{to{transform:translate(60px,-50px) scale(1.25)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+.top{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 20px 0}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:600 21px var(--serif);letter-spacing:-.01em}
+.brand svg{width:27px;height:27px}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 20px 64px}
+main>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+main>:nth-child(2){animation-delay:.06s}main>:nth-child(3){animation-delay:.12s}main>:nth-child(4){animation-delay:.18s}main>:nth-child(5){animation-delay:.24s}main>:nth-child(n+6){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.55) translateY(14px)}65%{transform:scale(1.04)}}
+h1{font:600 clamp(30px,8.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:6px 0 10px}
+h2{font:600 26px/1.15 var(--serif);letter-spacing:-.01em;margin:34px 0 12px}
+h3{font:600 19px var(--serif);margin:0 0 8px}
+.eye{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:14px 0 0}
+.lead{color:var(--mute);font-size:17px;margin:0 0 8px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.card{background:linear-gradient(160deg,var(--glass),var(--glass2));-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:var(--shadow),inset 0 1px 0 var(--line)}
+label{display:block;font:600 13px var(--sans);color:var(--mute);margin:16px 0 6px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--field);color:var(--ink);font:inherit;outline:0;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+::placeholder{color:var(--mute);opacity:.7}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--sans);cursor:pointer;border:0;border-radius:14px;padding:13px 20px;background:var(--acc);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 22px -12px var(--acc);transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+button.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--edge);box-shadow:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ic{display:inline-flex;width:18px;height:18px;flex:none}.ic svg{width:100%;height:100%}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}.cta button{flex:1;min-width:170px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}.row.sp>*{flex:none}
+.row2{display:flex;gap:10px;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 3px 8px rgba(0,0,0,.18);border:0;background-clip:padding-box}
+.sw:hover{transform:scale(1.12)}
+.sw.on{outline:2px solid var(--ink);outline-offset:2px}
+.cpick{flex:none;width:36px!important;height:34px;padding:2px;border-radius:50%;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:99px;font-size:14px;font-weight:500;background:var(--glass2);color:var(--ink);border:1px solid var(--edge);box-shadow:none}
+.chip.on{background:var(--acc);color:#fff;border-color:transparent}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge);margin:14px 0}
+.seg button{padding:9px 4px;font-size:13px;background:transparent;color:var(--mute);box-shadow:none;border-radius:12px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:600;font-size:14px;margin:4px 0 0}
+.pill .ic{width:16px;height:16px;color:var(--acc)}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;margin-top:6px}.back .ic{width:16px;height:16px}
+.hero{margin:6px 0;perspective:1000px;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px}}
+.hero svg,.ipv svg{display:block;width:100%;height:auto;overflow:visible}
+.hero svg.cake{max-height:46vh;filter:drop-shadow(0 26px 24px rgba(60,20,40,.28));animation:pop 1s cubic-bezier(.2,1.3,.4,1) both;transform:rotateY(calc(var(--tx,0)*7deg)) rotateX(calc(var(--ty,0)*-4deg));transition:transform .25s ease-out}
+.pv{position:sticky;top:8px;z-index:4;padding:10px 14px;margin-top:8px}
+.pv.bump .hero svg{scale:1.035}.pv .hero svg{transition:scale .3s}
+.still .hero,.still svg.cake,.still .candle{animation:none}
 .candle{transform-box:fill-box;transform-origin:50% 100%;animation:drop .8s cubic-bezier(.3,1.6,.5,1) both;transition:transform .25s}
 @keyframes drop{from{opacity:0;transform:translateY(-70px) scaleY(.4)}}
-.candle.ready{cursor:pointer}.candle.ready:hover{transform:scale(1.25)}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s infinite alternate ease-in-out;filter:drop-shadow(0 0 5px #ffb703)}
-.ready .flame{animation:fl .45s infinite alternate ease-in-out,glow 1.2s infinite ease-in-out}
-@keyframes fl{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.88,1.15) rotate(4deg)}}
-@keyframes glow{50%{filter:drop-shadow(0 0 14px #ff7b00)}}
-.out .flame{display:none}
-.msg{border-left:4px solid var(--acc);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}.msg b{display:block}
-.code{font:700 28px/1 ui-monospace,Menlo,monospace;letter-spacing:4px;text-align:center;padding:16px;border:2px dashed var(--acc);border-radius:16px;margin:12px 0;background:var(--field);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(226,85,127,.18)}}
-small,.err{color:var(--mute)}.err{color:#e0314f;font-weight:600}
-a{color:var(--acc);font-weight:600}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.hero{width:100%;margin:6px 0}
-.hero svg.cake,.pv svg.cake{max-height:44vh}
-.pv{position:sticky;top:8px;z-index:4;padding:10px 14px;margin-top:0}
-.pv.bump svg{animation:bump .35s ease}
-@keyframes bump{50%{transform:scale(1.04)}}
-.still svg.cake,.still .candle{animation:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 13px;border-radius:99px;font-size:14px;background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
-.cpick{flex:none;width:40px!important;height:36px;padding:2px;border-radius:50%;cursor:pointer}
-.stepper{display:flex;gap:6px;margin:12px 0}.stepper button{flex:1;padding:9px 4px;font-size:13px}
-.big{display:block;width:100%;padding:16px;font-size:17px;margin:12px 0;border-radius:18px}
-.hide{display:none}
-#fx{z-index:20}
-.ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(20,8,16,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .3s both}
-@keyframes fade{from{opacity:0}}
-.mdl{max-width:420px;width:100%;text-align:center;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
-.mdl h2{margin:0 0 8px;font-size:26px}.mdl .from{font-weight:700;color:var(--acc)}.mdl .body{font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}
-.candle.out{cursor:pointer}
-.ipv{text-align:center;margin:12px 0 4px}.ipv svg{width:auto;height:120px;margin:0 auto;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.candle.ready{cursor:pointer}.candle.ready:hover{transform:scale(1.25)}.candle.out{cursor:pointer}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s infinite alternate ease-in-out}
+.halo{transform-box:fill-box;transform-origin:50% 50%;animation:halo 1.7s infinite alternate ease-in-out}
+@keyframes fl{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.88,1.14) rotate(4deg)}}
+@keyframes halo{to{opacity:.55;transform:scale(1.18)}}
+.out .flame,.out .halo{display:none}
+.smoke{opacity:0;transform-box:fill-box}.just .smoke{animation:smoke 1.8s ease-out both}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-16px)}}
 .gift .lid,.gift .gbody{transform-box:fill-box}
 .gift .lid{transform-origin:0 100%;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
 .gift.out .lid{transform:translate(12px,-16px) rotate(-30deg)}
-.gift.ready .gbody,.gift.ready .lid{animation:hop 1.3s ease-in-out infinite}
+.gift.ready .gbody,.gift.ready .lid{animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{50%{translate:0 -3px}}
+.ipv{margin:14px auto 4px;width:120px}.ipv svg{height:130px;width:auto;margin:0 auto;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.code{font:600 30px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;text-align:center;padding:18px 10px;border-radius:16px;margin:12px 0;background:var(--field);border:1px dashed var(--acc);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 16%,transparent)}}
+.err{color:#d23b55;font-weight:600;font-size:14px;margin:10px 0 0}.err:empty{display:none}
+.hide{display:none}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px 20px}.step .n{font:600 30px/1 var(--serif);color:var(--acc);min-width:42px}.step h3{margin-bottom:4px}.step p{margin:0;color:var(--mute);font-size:15px}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:34px}
+.ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(25,10,18,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.mdl{max-width:430px;width:100%;text-align:center;animation:pop .6s cubic-bezier(.2,1.3,.4,1) both;background:var(--card);padding:26px 22px}
+.mdl .from{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.mdl .body{font:500 22px/1.38 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.mdl .row{justify-content:center;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:10px;align-items:center;max-width:90vw;padding:13px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--shadow);font-weight:500;font-size:14px;animation:toast .5s cubic-bezier(.2,1.2,.4,1) both;translate:-50% 0}
+.toast .ic{color:var(--acc)}
+@keyframes toast{from{opacity:0;transform:translateY(20px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="bg" id="bg"><i></i><i></i><i></i></div>
 <canvas id="fx"></canvas>
+<header class="top"><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="16" width="22" height="11" rx="3" fill="var(--acc)"/><path d="M5 20.5c3 3 5-1 8 1s5-2 8 0 4 0 6 0" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="1.5"/><rect x="14.8" y="8" width="2.4" height="8" rx="1" fill="var(--ink)"/><path d="M16 2c2 2.6 1.6 4 0 5-1.6-1-2-2.4 0-5z" fill="#f4a300"/></svg>Pastelito</a></header>
 <main id="app"></main>
 <script>
 // ====== CONFIGURA ESTAS DOS LÍNEAS (Supabase > Project Settings > API) ======
@@ -99,10 +120,10 @@ const SUPABASE_URL = "https://jytlebusbiruecsyligh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_r3M-043h53Ao4PXikuHDgA_OaXYuZp3";
 // ============================================================================
 
-const COLORS = ["#f6a6bf","#ffd47a","#a8dcc9","#b9b3f2","#ffffff"];
 const CANDLE = ["#e2557f","#3d9bd9","#f2b632","#5cb85c","#9b59b6"];
 const app = document.getElementById("app");
-const S = { id:null, cake:null, role:"guest", msgs:null, opened:{}, fresh:null, busy:false };
+const S = { id:null, cake:null, st:null, code:null, msgs:null, fresh:null, freshId:null, done:false, cel:null };
+let tm;
 
 async function rpc(fn, args){
   const headers = {"Content-Type":"application/json", apikey:SUPABASE_KEY};
@@ -125,18 +146,34 @@ function h(t, a, k){
 }
 const days = c => Math.round((new Date(c.birthday + "T00:00:00") - new Date(c.today + "T00:00:00")) / 864e5);
 const isOpen = c => days(c) <= 0;
-const el = (t, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", t); for (const x in a) e.setAttribute(x, a[x]); return e; };
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("es", {day:"numeric", month:"long", year:"numeric"});
+const card = (k, c) => h("div", {class:"card" + (c ? " " + c : "")}, k);
 
-// ===== efectos: confeti y globos flotantes =====
+// ===== iconos =====
+const IC = {
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M15 8l2 2"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>',
+  back:'<path d="m15 18-6-6 6-6"/>', next:'<path d="m9 18 6-6-6-6"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  candle:'<rect x="9" y="10" width="6" height="11" rx="1"/><path d="M12 3c2 2 2.5 3.5 0 5-2.5-1.5-2-3 0-5z"/>',
+  cake:'<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'
+};
+const ico = n => { const s = document.createElement("span"); s.className = "ic"; s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; return s };
+
+// ===== efectos: confeti y movimiento =====
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv = document.getElementById("fx"), cx = cv.getContext("2d"); let parts = [], run = false;
 function fit(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio }
 addEventListener("resize", fit); fit();
 function burst(x, y, n = 70, spread = 1){
   if (REDUCE) return;
-  const cols = ["#ff5c8a","#ffd166","#06d6a0","#4cc9f0","#b388ff","#ffffff"];
+  const cols = ["#e76f8a","#f4c06a","#7fc8a9","#8fb8ff","#c3a6ff","#ffffff"];
   for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (4 + Math.random() * 9) * spread;
-    parts.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 5, r:Math.random() * 5 + 3, c:cols[i % cols.length], rot:Math.random() * 6, vr:(Math.random() - .5) * .4, life:1}) }
+    parts.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 5, r:Math.random() * 4 + 3, c:cols[i % cols.length], rot:Math.random() * 6, vr:(Math.random() - .5) * .4, life:1, round:i % 3 === 0}) }
   if (!run) { run = true; requestAnimationFrame(tick) }
 }
 function rain(){ for (let i = 0; i < 7; i++) setTimeout(() => burst(Math.random() * innerWidth, -10, 35, .6), i * 220) }
@@ -144,214 +181,238 @@ function tick(){
   cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
   parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 30);
   parts.forEach(p => { p.vy += .22; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .006;
-    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c; cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); cx.restore() });
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c;
+    if (p.round) { cx.beginPath(); cx.arc(0, 0, p.r / 1.4, 0, 6.3); cx.fill() } else cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); cx.restore() });
   if (parts.length) requestAnimationFrame(tick); else run = false;
 }
-["🎈","🎉","✨","🎂","🕯️","💖","🎁"].forEach(e => { for (let k = 0; k < 2; k++)
-  document.getElementById("bg").appendChild(h("span", {class:"float", style:`left:${Math.random() * 95}%;font-size:${16 + Math.random() * 22}px;animation-duration:${14 + Math.random() * 14}s;animation-delay:-${Math.random() * 20}s`}, [e])) });
-function swatches(list, onPick){
-  const box = h("div", {class:"row"});
-  list.forEach((c, i) => { const b = h("button", {class:"sw" + (i === 0 ? " on" : ""), style:"background:" + c, "aria-label":"Color " + (i + 1),
-    onclick:() => { [...box.children].forEach(x => x.classList.remove("on")); b.classList.add("on"); onPick(i) }}); box.appendChild(b); });
-  return box;
-}
+addEventListener("pointermove", e => { const r = document.documentElement.style; r.setProperty("--tx", ((e.clientX / innerWidth - .5) * 2).toFixed(2)); r.setProperty("--ty", ((e.clientY / innerHeight - .5) * 2).toFixed(2)) });
 
-// ===== PASTEL: datos y validación =====
-let tm;
-const SPONGE=["#e9c79a","#8a5a3c","#f2a7b8","#f7e08a","#a8dcc9","#c9b6f2"];
-const FROST=["#f6a6bf","#ffffff","#ffd47a","#a8dcc9","#b9b3f2","#7a4a35","#ff7a7a","#8fd3ff"];
-const DECO=["#ffffff","#e2557f","#f2b632","#3d9bd9","#5cb85c","#9b59b6"];
-const FST=[["gotas","💧 Gotas"],["feston","🌊 Festón"],["liso","⬜ Liso"]];
-const DEC=[["ninguno","Ninguno"],["perlas","⚪ Perlas"],["liston","🎀 Listón"],["lunares","🔴 Lunares"],["rayas","〰️ Rayas"]];
-const TOP=[["ninguno","Ninguna"],["cerezas","🍒 Cerezas"],["fresas","🍓 Fresas"],["estrellas","⭐ Estrellas"],["flores","🌼 Flores"],["corazones","💖 Corazones"]];
-const SC={rosa:["#ffe0ea","#fff0d9","#e6deff","🌸 Rosa"],menta:["#d4f5e6","#eafff6","#dcecff","🍃 Menta"],atardecer:["#ffd2b8","#ffe8b0","#f5c0dc","🌇 Atardecer"],lavanda:["#e4dbff","#f3ecff","#d8e6ff","💜 Lavanda"],noche:["#1b1033","#2a1245","#0e1a3a","🌙 Noche",1]};
-const LV={"--ink":"#3b2430","--mute":"#7d5f6d","--glass":"rgba(255,255,255,.42)","--glass-b":"rgba(255,255,255,.75)","--line":"rgba(255,255,255,.65)","--field":"rgba(255,255,255,.55)","--plate":"rgba(255,255,255,.6)"};
-const DV={"--ink":"#f7e6ec","--mute":"#c3a6b3","--glass":"rgba(40,24,44,.45)","--glass-b":"rgba(255,255,255,.16)","--line":"rgba(255,255,255,.14)","--field":"rgba(0,0,0,.28)","--plate":"rgba(255,255,255,.12)"};
-function applyScene(k){const b=document.body.style;[...Object.keys(LV),"--bg1","--bg2","--bg3"].forEach(x=>b.removeProperty(x));if(!k||!SC[k])return;const s=SC[k],v=s[4]?DV:LV;b.setProperty("--bg1",s[0]);b.setProperty("--bg2",s[1]);b.setProperty("--bg3",s[2]);for(const x in v)b.setProperty(x,v[x])}
-const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d, pk=(v,l,d)=>l.some(x=>x[0]===v)?v:d, rp=a=>a[Math.random()*a.length|0];
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// ===== pastel: datos y validación =====
+const SPONGE = ["#e9c79a","#8a5a3c","#f2a7b8","#f7e08a","#a8dcc9","#c9b6f2"];
+const FROST = ["#f6a6bf","#ffffff","#ffd47a","#a8dcc9","#b9b3f2","#7a4a35","#ff7a7a","#8fd3ff"];
+const DECO = ["#ffffff","#e2557f","#f2b632","#3d9bd9","#5cb85c","#9b59b6"];
+const IPAL = [...CANDLE, "#ffffff"];
+const FST = [["gotas","Gotas"],["feston","Festón"],["liso","Liso"]];
+const DEC = [["ninguno","Ninguno"],["perlas","Perlas"],["liston","Listón"],["lunares","Lunares"],["rayas","Rayas"]];
+const TOP = [["ninguno","Ninguna"],["cerezas","Cerezas"],["fresas","Fresas"],["estrellas","Estrellas"],["flores","Flores"],["corazones","Corazones"]];
+// [fondo1, fondo2, fondo3, nombre, oscuro?, acento]
+const SC = {rosa:["#f9e4e4","#fbf1e8","#ecdff0","Rosa palo",0,"#b8456b"],menta:["#e3eddc","#f2f1e4","#dbe9e6","Salvia",0,"#4d7a5c"],atardecer:["#fbdcc6","#fdeccf","#f3d3dd","Durazno",0,"#c8553d"],lavanda:["#e6def4","#f2ecf8","#dbe5f6","Lavanda",0,"#6f56b8"],noche:["#1a1426","#241a33","#101a30","Noche",1,"#f2a7c0"]};
+const LV = {"--ink":"#2d1b22","--mute":"#7a6169","--glass":"rgba(255,255,255,.55)","--glass2":"rgba(255,255,255,.3)","--card":"rgba(255,255,255,.88)","--line":"rgba(255,255,255,.8)","--edge":"rgba(45,27,34,.1)","--field":"rgba(255,255,255,.65)","--shadow":"0 28px 50px -26px rgba(90,40,60,.38)"};
+const DV = {"--ink":"#f6e9ee","--mute":"#bba3b0","--glass":"rgba(255,255,255,.1)","--glass2":"rgba(255,255,255,.05)","--card":"rgba(255,255,255,.16)","--line":"rgba(255,255,255,.18)","--edge":"rgba(255,255,255,.12)","--field":"rgba(0,0,0,.28)","--shadow":"0 28px 50px -26px rgba(0,0,0,.6)"};
+function applyScene(k){const b=document.body.style;[...Object.keys(LV),"--bg1","--bg2","--bg3","--acc"].forEach(x=>b.removeProperty(x));if(!k||!SC[k])return;const s=SC[k],v=s[4]?DV:LV;b.setProperty("--bg1",s[0]);b.setProperty("--bg2",s[1]);b.setProperty("--bg3",s[2]);b.setProperty("--acc",s[5]);for(const x in v)b.setProperty(x,v[x])}
+const hex = (v,d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d, pk = (v,l,d) => l.some(x => x[0] === v) ? v : d, rp = a => a[Math.random() * a.length | 0];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rgb = c => [1,3,5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("") };
 function clean(o){o=o||{};return{tiers:[1,2,3].includes(+o.tiers)?+o.tiers:2,sponge:hex(o.sponge,SPONGE[0]),frost:hex(o.frost,FROST[0]),fstyle:pk(o.fstyle,FST,"gotas"),deco:pk(o.deco,DEC,"perlas"),dcol:hex(o.dcol,"#ffffff"),top:pk(o.top,TOP,"cerezas"),sprinkles:!!o.sprinkles,text:String(o.text||"").slice(0,18),scene:SC[o.scene]?o.scene:"rosa"}}
+const norm=(m,ready)=>{const t=m.style||{};return m.kind==="gift"?{kind:"gift",box:hex(t.box,"#e2557f"),rib:hex(t.rib,"#ffd47a"),read:!!m.read,ready}:{kind:"candle",hex:hex(t.hex,CANDLE[(m.color|0)%5]),pat:["liso","rayas","puntos"].includes(t.pat)?t.pat:"liso",read:!!m.read,ready}};
 
-// ===== PASTEL: dibujo =====
-const TP={cerezas:'<circle r="6" fill="#d62246"/><circle cx="-2" cy="-2" r="1.8" fill="#fff" opacity=".6"/><path d="M0-6Q3-14 9-16" stroke="#3a7d44" fill="none" stroke-width="1.6"/>',
-fresas:'<path d="M0-8C8-8 9 1 0 9C-9 1-8-8 0-8Z" fill="#e63950"/><path d="M-5-8L0-12L5-8L0-6Z" fill="#3a9d4a"/><circle cx="-2" cy="-1" r=".9" fill="#ffe28a"/><circle cx="2.5" cy="1" r=".9" fill="#ffe28a"/><circle cx="-.5" cy="4" r=".9" fill="#ffe28a"/>',
-estrellas:'<polygon points="0,-9 2.6,-3 9,-2.8 4,1.5 5.6,8 0,4.4 -5.6,8 -4,1.5 -9,-2.8 -2.6,-3" fill="#ffd23f" stroke="#e8a800" stroke-width=".8"/>',
-flores:'<g fill="#fff" stroke="#0001"><circle cy="-5" r="3.6"/><circle cx="4.7" cy="-1.5" r="3.6"/><circle cx="2.9" cy="4" r="3.6"/><circle cx="-2.9" cy="4" r="3.6"/><circle cx="-4.7" cy="-1.5" r="3.6"/></g><circle r="3" fill="#ffb703"/>',
-corazones:'<path d="M0 6C-10-1-6-9 0-4C6-9 10-1 0 6Z" fill="#ff5c8a"/>'};
-let uid=0;
-function cakeSVG(st,cs){
-  const id="g"+(++uid),H=70,ry=15,base=300,W=[[230],[240,170],[250,190,130]][st.tiers-1];
-  const vt=base-st.tiers*H-ry-82;let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-  let o=`<svg class="cake" viewBox="0 ${vt} 320 ${base+34-vt}" role="img" aria-label="Pastel de cumpleaños"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient></defs>`;
-  o+=`<ellipse cx="160" cy="${base+8}" rx="150" ry="22" fill="var(--plate)"/><ellipse cx="160" cy="${base+4}" rx="138" ry="17" fill="#fff" opacity=".5"/>`;
-  for(let i=0;i<st.tiers;i++){
-    const w=W[i],x=160-w/2,rx=w/2,yb=base-i*H,yt=yb-H,ar=p=>ry*Math.sqrt(Math.max(0,1-((p-160)/rx)**2)),nn=Math.max(6,Math.round(w/17));
-    if(i)o+=`<ellipse cx="160" cy="${yb}" rx="${rx+7}" ry="${ry+3}" fill="#000" opacity=".1"/>`;
-    const body=`M${x} ${yt}V${yb}A${rx} ${ry} 0 0 0 ${x+w} ${yb}V${yt}Z`;
-    o+=`<path d="${body}" fill="${st.sponge}"/><path d="${body}" fill="url(#${id})"/>`;
-    if(st.deco==="perlas")for(let k=0;k<nn;k++){const p=x+(k+.5)*w/nn,y=yb+ar(p)-4;o+=`<circle cx="${p}" cy="${y}" r="4.2" fill="${st.dcol}" stroke="#0002"/><circle cx="${p-1.3}" cy="${y-1.3}" r="1.2" fill="#fff" opacity=".8"/>`}
-    if(st.deco==="liston"){const ya=yt+46;o+=`<path d="M${x} ${ya}A${rx} ${ry} 0 0 0 ${x+w} ${ya}V${ya+12}A${rx} ${ry} 0 0 1 ${x} ${ya+12}Z" fill="${st.dcol}"/>`}
-    if(st.deco==="lunares")for(let r=0;r<2;r++)for(let k=0;k<nn;k++){const p=x+(k+.5+r*.5)*w/nn;if(p<x+w-6)o+=`<circle cx="${p}" cy="${yt+50+r*13+ar(p)}" r="3.2" fill="${st.dcol}" opacity=".9"/>`}
-    if(st.deco==="rayas")for(let k=0;k<nn;k++){const p=x+(k+.5)*w/nn;o+=`<path d="M${p} ${yt+30+ar(p)}L${p} ${yb+ar(p)-3}" stroke="${st.dcol}" stroke-width="3.5" opacity=".55" stroke-linecap="round"/>`}
-    if(st.sprinkles)for(let k=0;k<w/6;k++){const p=x+8+rnd()*(w-16),y=yt+46+rnd()*18+ar(p);o+=`<rect x="${p.toFixed(1)}" y="${y.toFixed(1)}" width="7" height="2.6" rx="1.3" fill="${CANDLE[k%5]}" transform="rotate(${rnd()*180|0} ${(p+3).toFixed(1)} ${(y+1.3).toFixed(1)})"/>`}
-    const fy=p=>yt+17+ar(p);let d=`M${x} ${yt}V${fy(x)}`;
-    if(st.fstyle==="liso")d+=`A${rx} ${ry} 0 0 0 ${x+w} ${fy(x+w)}`;
-    else{const m=Math.max(6,Math.round(w/24)),sw=w/m;for(let k=0;k<m;k++){const x0=x+k*sw,x1=x0+sw,y0=fy(x0),y1=fy(x1),dd=st.fstyle==="gotas"?[14,26,17,32,20,28,15,30][k%8]:15,cy=(y0+y1)/2+dd;d+=`C${x0} ${cy} ${x1} ${cy} ${x1} ${y1}`}}
-    d+=`V${yt}Z`;
-    o+=`<path d="${d}" fill="${st.frost}"/><path d="${d}" fill="url(#${id})"/>`;
-    o+=`<ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="${st.frost}"/><ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".28"/><ellipse cx="160" cy="${yt}" rx="${rx-7}" ry="${ry-3.5}" fill="none" stroke="#fff" opacity=".4"/>`;
+// ===== pastel en 3D (SVG con luces, sombras y volumen) =====
+const CYL = id => `<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".14" stop-color="#000" stop-opacity=".1"/><stop offset=".32" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>`;
+const FLAME = id => `<radialGradient id="${id}f" cx=".5" cy=".65" r=".6"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffc233"/><stop offset="1" stop-color="#ff7a18"/></radialGradient><radialGradient id="${id}h"><stop offset="0" stop-color="#ffb347" stop-opacity=".65"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>`;
+function giftParts(box, rib){
+  const lt = mix(box, "#ffffff", .32), sd = mix(box, "#000000", .3), sd2 = mix(box, "#000000", .38);
+  return {
+    body:`<ellipse cx="2" cy="1" rx="18" ry="3.4" fill="#000" opacity=".22"/><rect x="-13" y="-18" width="22" height="18" fill="${box}"/><rect x="-13" y="-18" width="5" height="18" fill="#fff" opacity=".14"/><path d="M9 0V-18L15-22V-4Z" fill="${sd}"/><rect x="-4.5" y="-18" width="5" height="18" fill="${rib}"/><path d="M9-9V-13L15-17V-13Z" fill="${mix(rib,"#000000",.25)}"/>`,
+    lid:`<rect x="-14" y="-24" width="24" height="7" fill="${mix(box,"#ffffff",.1)}"/><path d="M10-17V-24L16-28V-21Z" fill="${sd2}"/><path d="M-14-24H10L16-28H-8Z" fill="${lt}"/><rect x="-4.5" y="-24" width="5" height="7" fill="${rib}"/><path d="M-4.5-24H.5L6.5-28H1.5Z" fill="${mix(rib,"#ffffff",.3)}"/><path d="M-2-27C-15-39-19-27-2-27Z" fill="${rib}"/><path d="M-2-27C11-39 15-27-2-27Z" fill="${mix(rib,"#000000",.14)}"/><circle cx="-2" cy="-27" r="2.3" fill="${mix(rib,"#000000",.22)}"/>`};
+}
+const TP = (k, id) => ({
+  cerezas:`<ellipse cy="6" rx="6" ry="1.8" fill="#000" opacity=".2"/><path d="M0-4Q3-12 9-15" stroke="#3a7d44" fill="none" stroke-width="1.6" stroke-linecap="round"/><circle r="6" fill="url(#${id}c)"/><circle cx="-2" cy="-2" r="1.7" fill="#fff" opacity=".7"/>`,
+  fresas:`<ellipse cy="9" rx="6" ry="1.6" fill="#000" opacity=".2"/><path d="M0-8C8-8 9 1 0 9C-9 1-8-8 0-8Z" fill="url(#${id}c)"/><path d="M-5-8L0-12L5-8L0-6Z" fill="#3a9d4a"/><g fill="#ffe28a"><circle cx="-2" cy="-1" r=".9"/><circle cx="2.5" cy="1" r=".9"/><circle cx="-.5" cy="4" r=".9"/></g>`,
+  estrellas:`<ellipse cy="8" rx="7" ry="1.6" fill="#000" opacity=".18"/><polygon points="0,-9 2.6,-3 9,-2.8 4,1.5 5.6,8 0,4.4 -5.6,8 -4,1.5 -9,-2.8 -2.6,-3" fill="url(#${id}k)" stroke="#d99a00" stroke-width=".7"/>`,
+  flores:`<ellipse cy="8" rx="8" ry="1.8" fill="#000" opacity=".18"/><g fill="#fff" stroke="#0002" stroke-width=".6"><circle cy="-5" r="3.6"/><circle cx="4.7" cy="-1.5" r="3.6"/><circle cx="2.9" cy="4" r="3.6"/><circle cx="-2.9" cy="4" r="3.6"/><circle cx="-4.7" cy="-1.5" r="3.6"/></g><circle r="3" fill="#ffb703"/><circle cx="-1" cy="-1" r="1" fill="#fff" opacity=".6"/>`,
+  corazones:`<ellipse cy="7" rx="6" ry="1.5" fill="#000" opacity=".18"/><path d="M0 6C-10-1-6-9 0-4C6-9 10-1 0 6Z" fill="#f0527a"/><ellipse cx="-3" cy="-3" rx="1.8" ry="1.1" fill="#fff" opacity=".6"/>`})[k];
+let uid = 0;
+function cakeSVG(st, cs){
+  const id = "g" + (++uid), H = 70, ry = 15, base = 300, W = [[230],[240,170],[250,190,130]][st.tiers - 1];
+  const vt = base - st.tiers * H - ry - 84; let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const cream = mix(st.frost, "#ffffff", .45), lightF = mix(st.frost, "#ffffff", .25);
+  let o = `<svg class="cake" viewBox="0 ${vt} 320 ${base + 46 - vt}" role="img" aria-label="Pastel de cumpleaños"><defs>${CYL(id)}${FLAME(id)}
+<radialGradient id="${id}t" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
+<radialGradient id="${id}p" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${st.dcol}"/><stop offset="1" stop-color="${mix(st.dcol, "#000000", .4)}"/></radialGradient>
+<radialGradient id="${id}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8c9a"/><stop offset=".5" stop-color="#d62246"/><stop offset="1" stop-color="#7d0f26"/></radialGradient>
+<linearGradient id="${id}k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#f2a900"/></linearGradient>
+<filter id="${id}b" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="5"/></filter><filter id="${id}d" x="-10%" y="-30%" width="120%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>`;
+  // plato en 3D y sombra de contacto
+  o += `<ellipse cx="160" cy="${base + 24}" rx="152" ry="24" fill="#000" opacity=".25" filter="url(#${id}b)"/><ellipse cx="160" cy="${base + 18}" rx="150" ry="24" fill="#c7b9c0"/><ellipse cx="160" cy="${base + 10}" rx="150" ry="24" fill="#f6f0f2"/><ellipse cx="160" cy="${base + 10}" rx="150" ry="24" fill="url(#${id}t)"/><ellipse cx="160" cy="${base + 10}" rx="128" ry="19" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="160" cy="${base + 10}" rx="126" ry="18" fill="none" stroke="#000" stroke-opacity=".07"/>`;
+  o += `<ellipse cx="160" cy="${base + 7}" rx="${W[0] / 2 + 8}" ry="${ry + 4}" fill="#000" opacity=".32" filter="url(#${id}d)"/>`;
+  for (let i = 0; i < st.tiers; i++) {
+    const w = W[i], x = 160 - w / 2, rx = w / 2, yb = base - i * H, yt = yb - H, ar = p => ry * Math.sqrt(Math.max(0, 1 - ((p - 160) / rx) ** 2)), nn = Math.max(6, Math.round(w / 17));
+    if (i) o += `<ellipse cx="160" cy="${yb}" rx="${rx + 6}" ry="${ry + 3}" fill="#000" opacity=".16" filter="url(#${id}d)"/>`;
+    const body = `M${x} ${yt}V${yb}A${rx} ${ry} 0 0 0 ${x + w} ${yb}V${yt}Z`;
+    o += `<clipPath id="${id}c${i}"><path d="${body}"/></clipPath><path d="${body}" fill="${st.sponge}"/>`;
+    if (st.deco === "ninguno" || st.deco === "perlas") { const yc = yt + H - 14; o += `<path d="M${x} ${yc}A${rx} ${ry} 0 0 0 ${x + w} ${yc}V${yc + 5}A${rx} ${ry} 0 0 1 ${x} ${yc + 5}Z" fill="${cream}"/><path d="M${x} ${yc + 5}A${rx} ${ry} 0 0 0 ${x + w} ${yc + 5}" fill="none" stroke="#000" stroke-opacity=".12"/>` }
+    o += `<path d="${body}" fill="url(#${id})"/>`;
+    if (st.deco === "perlas") for (let k = 0; k < nn; k++) { const p = x + (k + .5) * w / nn, y = yb + ar(p) - 4; o += `<circle cx="${p}" cy="${y + 1.4}" r="4.4" fill="#000" opacity=".2"/><circle cx="${p}" cy="${y}" r="4.4" fill="url(#${id}p)"/>` }
+    if (st.deco === "liston") { const ya = yt + 48; o += `<path d="M${x} ${ya}A${rx} ${ry} 0 0 0 ${x + w} ${ya}V${ya + 11}A${rx} ${ry} 0 0 1 ${x} ${ya + 11}Z" fill="${st.dcol}"/><path d="M${x} ${ya}A${rx} ${ry} 0 0 0 ${x + w} ${ya}V${ya + 11}A${rx} ${ry} 0 0 1 ${x} ${ya + 11}Z" fill="url(#${id})"/>` }
+    if (st.deco === "lunares") for (let r = 0; r < 2; r++) for (let k = 0; k < nn; k++) { const p = x + (k + .5 + r * .5) * w / nn; if (p < x + w - 6) o += `<circle cx="${p}" cy="${yt + 52 + r * 12 + ar(p)}" r="3.2" fill="url(#${id}p)"/>` }
+    if (st.deco === "rayas") for (let k = 0; k < nn; k++) { const p = x + (k + .5) * w / nn; o += `<path d="M${p} ${yt + 30 + ar(p)}L${p} ${yb + ar(p) - 3}" stroke="${st.dcol}" stroke-width="3.5" opacity=".6" stroke-linecap="round"/>` }
+    if (st.sprinkles) for (let k = 0; k < w / 6; k++) { const p = x + 8 + rnd() * (w - 16), y = yt + 48 + rnd() * 14 + ar(p); o += `<rect x="${p.toFixed(1)}" y="${y.toFixed(1)}" width="7" height="2.6" rx="1.3" fill="${CANDLE[k % 5]}" transform="rotate(${rnd() * 180 | 0} ${(p + 3).toFixed(1)} ${(y + 1.3).toFixed(1)})"/>` }
+    // cobertura con sombra proyectada y brillo
+    const fy = p => yt + 14 + ar(p); let d = `M${x} ${yt}V${fy(x)}`, lob = `M${x} ${fy(x)}`, seg;
+    if (st.fstyle === "liso") { seg = `A${rx} ${ry} 0 0 0 ${x + w} ${fy(x + w)}`; d += seg; lob += seg }
+    else { const m = Math.max(6, Math.round(w / 24)), sw = w / m; for (let k = 0; k < m; k++) { const x0 = x + k * sw, x1 = x0 + sw, y0 = fy(x0), y1 = fy(x1), dd = st.fstyle === "gotas" ? [10,19,13,23,15,21,11,22][k % 8] : 13, cy = (y0 + y1) / 2 + dd; seg = `C${x0} ${cy} ${x1} ${cy} ${x1} ${y1}`; d += seg; lob += seg } }
+    d += `V${yt}Z`;
+    o += `<g clip-path="url(#${id}c${i})"><path d="${d}" transform="translate(0 4)" fill="#000" opacity=".3" filter="url(#${id}d)"/></g><path d="${d}" fill="${st.frost}"/><path d="${d}" fill="url(#${id})"/><path d="${lob}" transform="translate(0 -1.5)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>`;
+    o += `<ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="${st.frost}"/><ellipse cx="160" cy="${yt}" rx="${rx}" ry="${ry}" fill="url(#${id}t)"/><ellipse cx="160" cy="${yt}" rx="${rx - 9}" ry="${ry - 4.5}" fill="none" stroke="#000" stroke-opacity=".07"/><ellipse cx="160" cy="${yt + .8}" rx="${rx - 9}" ry="${ry - 4.5}" fill="none" stroke="#fff" stroke-opacity=".55"/>`;
+    const pc = Math.round(w / 12); for (let k = 0; k <= pc; k++) { const a = Math.PI * k / pc, px = 160 - rx * Math.cos(a) * .98, py = yt + ry * Math.sin(a) * .98; o += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="${lightF}" stroke="#000" stroke-opacity=".15" stroke-width=".7"/><circle cx="${(px - 1).toFixed(1)}" cy="${(py - 1).toFixed(1)}" r="1.1" fill="#fff" opacity=".75"/>` }
   }
-  if(st.text){const len=[...st.text].length,bw=Math.min(W[0]*.82,Math.max(80,len*10+30)),fs=Math.min(16,bw*.88/(len*.56));
-    o+=`<rect x="${160-bw/2}" y="${base-20}" width="${bw}" height="26" rx="13" fill="#fff" opacity=".92"/><text x="160" y="${base-3}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${fs.toFixed(1)}" fill="#5a2a3c">${esc(st.text)}</text>`}
-  const rxT=W[st.tiers-1]/2,ytT=base-st.tiers*H;
-  if(st.top!=="ninguno"){const it=[];for(let k=0;k<8;k++){const a=k*Math.PI/4+.4;it.push([160+(rxT-15)*Math.cos(a),ytT+(ry-4)*Math.sin(a)])}
-    it.sort((a,b)=>a[1]-b[1]).forEach(p=>o+=`<g transform="translate(${p[0].toFixed(1)} ${(p[1]-4).toFixed(1)})">${TP[st.top]}</g>`)}
-  const cd=cs.map((c,i)=>({c,i})).filter(p=>p.c.kind!=="gift"),gf=cs.map((c,i)=>({c,i})).filter(p=>p.c.kind==="gift");
-  const n=cd.length,ch=n>14?20:n>6?26:32,cw=n>14?4:6,GX=[40,280,68,252,96,224,124,196];
-  gf.forEach((p,k)=>{const g=p.c,gx=GX[k%8]+(k>=8?(k%2?12:-12):0),gy=base+22-(k>=8?10:0);
-    o+=`<g transform="translate(${gx} ${gy})"><g class="candle gift${g.ready&&!g.read?" ready":""}${g.read?" out":""}" data-i="${p.i}" style="animation-delay:${(.4+p.i*.07).toFixed(2)}s"><g class="gbody"><ellipse cy="1" rx="16" ry="3" fill="#0003"/><rect x="-12" y="-20" width="24" height="20" rx="2" fill="${g.box}"/><rect x="-12" y="-20" width="24" height="20" rx="2" fill="#000" opacity=".08"/><rect x="-3" y="-20" width="6" height="20" fill="${g.rib}"/><rect x="-12" y="-12" width="24" height="5" fill="${g.rib}" opacity=".9"/></g><g class="lid"><rect x="-14" y="-26" width="28" height="7" rx="2" fill="${g.box}"/><rect x="-14" y="-26" width="28" height="7" rx="2" fill="#fff" opacity=".18"/><rect x="-3" y="-26" width="6" height="7" fill="${g.rib}"/><path d="M0-26C-11-38-17-27 0-26ZM0-26C11-38 17-27 0-26Z" fill="${g.rib}" stroke="#0002" stroke-width=".6"/></g><rect x="-16" y="-40" width="32" height="44" fill="transparent"/></g></g>`});
-  cd.map((q,j)=>{const r=n===1?0:Math.sqrt((j+.5)/n),a=j*2.4;return{i:q.i,c:q.c,x:160+rxT*.62*r*Math.cos(a),y:ytT+ry*.5*r*Math.sin(a)}}).sort((a,b)=>a.y-b.y).forEach(p=>{
-    const pt=p.c.pat==="rayas"?`<path d="M${-cw/2} ${-ch*.85}l${cw} -3M${-cw/2} ${-ch*.6}l${cw} -3M${-cw/2} ${-ch*.35}l${cw} -3M${-cw/2} ${-ch*.1}l${cw} -3" stroke="#fff" stroke-width="1.5" opacity=".75"/>`:p.c.pat==="puntos"?[.8,.55,.3].map(f=>`<circle cy="${-ch*f}" r="1" fill="#fff" opacity=".85"/>`).join(""):"";
-    o+=`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><g class="candle${p.c.ready&&!p.c.read?" ready":""}${p.c.read?" out":""}" data-i="${p.i}" style="animation-delay:${(.5+p.i*.07).toFixed(2)}s"><ellipse cy="1" rx="${cw}" ry="2" fill="#0003"/><rect x="${-cw/2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="${p.c.hex||CANDLE[(p.c.c|0)%5]}"/><rect x="${-cw/2+1}" y="${-ch}" width="1.3" height="${ch}" fill="#fff" opacity=".4"/>${pt}<path d="M0 ${-ch}v-3" stroke="#333" stroke-width="1.2"/><path class="flame" d="M0 ${-ch-20}q${cw+3} 10 0 17q${-cw-3} -7 0 -17z" fill="#ffb703"/><rect x="-8" y="${-ch-24}" width="16" height="${ch+26}" fill="transparent"/></g></g>`});
-  return o+"</svg>";
+  // tarjeta con el mensaje, apoyada en el plato
+  if (st.text) { const len = [...st.text].length, bw = Math.min(160, Math.max(74, len * 8.6 + 28)), fs = Math.min(14, (bw - 22) / (len * .52));
+    o += `<g transform="rotate(-1.4 160 ${base + 24})"><rect x="${160 - bw / 2 + 1}" y="${base + 17}" width="${bw}" height="21" rx="4" fill="#000" opacity=".25" filter="url(#${id}d)"/><rect x="${160 - bw / 2}" y="${base + 14}" width="${bw}" height="21" rx="4" fill="#fffaf2" stroke="#000" stroke-opacity=".12"/><text x="160" y="${base + 28.6}" text-anchor="middle" style="font-family:var(--serif);font-style:italic;font-weight:500" font-size="${fs.toFixed(1)}" fill="#4a2c38">${esc(st.text)}</text></g>` }
+  const rxT = W[st.tiers - 1] / 2, ytT = base - st.tiers * H;
+  if (st.top !== "ninguno") { const it = []; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .4; it.push([160 + (rxT - 15) * Math.cos(a), ytT + (ry - 4) * Math.sin(a)]) }
+    it.sort((a, b) => a[1] - b[1]).forEach(p => o += `<g transform="translate(${p[0].toFixed(1)} ${(p[1] - 4).toFixed(1)})">${TP(st.top, id)}</g>`) }
+  const cd = cs.map((c, i) => ({c, i})).filter(p => p.c.kind !== "gift"), gf = cs.map((c, i) => ({c, i})).filter(p => p.c.kind === "gift");
+  const n = cd.length, ch = n > 14 ? 20 : n > 6 ? 26 : 32, cw = n > 14 ? 4 : 6, GX = [36,284,64,256,92,228];
+  gf.forEach((p, k) => { const g = p.c, gp = giftParts(g.box, g.rib), gx = k < 6 ? GX[k] : [60,260,88,232,116,204][(k - 6) % 6], gy = base + (k < 6 ? 28 : 16);
+    o += `<g transform="translate(${gx} ${gy})"><g class="candle gift${g.ready && !g.read ? " ready" : ""}${g.read ? " out" : ""}" data-i="${p.i}" style="animation-delay:${(.4 + p.i * .07).toFixed(2)}s"><g class="gbody">${gp.body}</g><g class="lid">${gp.lid}</g><rect x="-18" y="-42" width="38" height="46" fill="transparent"/></g></g>` });
+  cd.map((q, j) => { const r = n === 1 ? 0 : Math.sqrt((j + .5) / n), a = j * 2.4; return {i:q.i, c:q.c, x:160 + rxT * .62 * r * Math.cos(a), y:ytT + ry * .5 * r * Math.sin(a)} }).sort((a, b) => a.y - b.y).forEach(p => {
+    const col = p.c.hex || CANDLE[(p.c.c | 0) % 5];
+    const pt = p.c.pat === "rayas" ? `<path d="M${-cw / 2} ${-ch * .85}l${cw} -3M${-cw / 2} ${-ch * .6}l${cw} -3M${-cw / 2} ${-ch * .35}l${cw} -3M${-cw / 2} ${-ch * .1}l${cw} -3" stroke="#fff" stroke-width="1.5" opacity=".75"/>` : p.c.pat === "puntos" ? [.8,.55,.3].map(f => `<circle cy="${-ch * f}" r="1" fill="#fff" opacity=".85"/>`).join("") : "";
+    o += `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><g class="candle${p.c.ready && !p.c.read ? " ready" : ""}${p.c.read ? " out" : ""}" data-i="${p.i}" style="animation-delay:${(.5 + p.i * .07).toFixed(2)}s"><ellipse cy="1" rx="${cw + 1}" ry="2" fill="#000" opacity=".28"/><rect x="${-cw / 2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="${col}"/><rect x="${-cw / 2}" y="${-ch}" width="${cw}" height="${ch}" rx="1.5" fill="url(#${id})"/>${pt}<ellipse cy="${-ch}" rx="${cw / 2}" ry="1.3" fill="${mix(col, "#ffffff", .45)}"/><path d="M0 ${-ch}v-3" stroke="#2b2b2b" stroke-width="1.2"/><circle class="halo" cy="${-ch - 12}" r="15" fill="url(#${id}h)"/><path class="flame" d="M0 ${-ch - 21}q${cw + 2} 11 0 18q${-cw - 2} -7 0 -18z" fill="url(#${id}f)"/><path class="smoke" d="M0 ${-ch - 3}q-4-6 0-11t0-11" fill="none" stroke="#8d8590" stroke-width="1.4" stroke-linecap="round"/><rect x="-8" y="${-ch - 24}" width="16" height="${ch + 26}" fill="transparent"/></g></g>` });
+  return o + "</svg>";
 }
 
-// ===== modal =====
-function modal(kids,btns){const ov=h("div",{class:"ov"}),close=()=>ov.remove();
-  const box=h("div",{class:"card mdl"},kids);box.appendChild(h("div",{class:"row",style:"margin-top:16px"},btns.map(([l,f,g])=>h("button",{class:g?"ghost":"",onclick:()=>{close();f&&f()}},[l]))));
+// ===== vista previa de una velita o regalo (formulario del invitado) =====
+function itemSVG(f){
+  if (f.kind === "gift") { const g = giftParts(f.box, f.rib); return `<svg viewBox="-26 -46 48 52"><g>${g.body}${g.lid}</g></svg>` }
+  const pt = f.pat === "rayas" ? [50,36,22,8].map(y => `<path d="M-7 ${-y}l14 -5" stroke="#fff" stroke-width="3" opacity=".75"/>`).join("") : f.pat === "puntos" ? [48,32,16].map(y => `<circle cy="${-y}" r="2.2" fill="#fff" opacity=".85"/>`).join("") : "";
+  return `<svg viewBox="-24 -92 48 96"><defs>${CYL("ipc")}${FLAME("ip")}</defs><ellipse cy="2" rx="17" ry="3.4" fill="#000" opacity=".25"/><rect x="-7" y="-60" width="14" height="60" rx="3" fill="${f.hex}"/><rect x="-7" y="-60" width="14" height="60" rx="3" fill="url(#ipc)"/>${pt}<ellipse cy="-60" rx="7" ry="2.2" fill="${mix(f.hex, "#ffffff", .45)}"/><path d="M0-60v-6" stroke="#2b2b2b" stroke-width="2"/><circle class="halo" cy="-76" r="20" fill="url(#iph)"/><path class="flame" d="M0-90q10 14 0 26q-10-12 0-26z" fill="url(#ipf)"/></svg>`;
+}
+
+// ===== ventanas y avisos =====
+function modal(kids, btns){const ov=h("div",{class:"ov"}),close=()=>ov.remove();
+  const box=card(kids,"mdl");box.appendChild(h("div",{class:"row"},btns.map(([l,f,g,ic])=>h("button",{class:g?"ghost":"",onclick:()=>{close();f&&f()}},ic?[l,ico(ic)]:[l]))));
   ov.appendChild(box);document.body.appendChild(ov);return close}
+function toast(t){const e=h("div",{class:"toast"},[ico("check"),t]);document.body.appendChild(e);setTimeout(()=>e.remove(),5200)}
 
 // ===== inicio =====
 function landing(){
-  const rs=()=>clean({tiers:1+Math.random()*3|0,sponge:rp(SPONGE),frost:rp(FROST),fstyle:rp(FST)[0],deco:rp(DEC)[0],dcol:rp(DECO),top:rp(TOP)[0],sprinkles:Math.random()>.4,text:rp(["¡Feliz cumple!","Te quiero","Felicidades","Eres genial"])});
-  const hero=h("div",{class:"hero"}),demo=[{c:0},{c:1},{c:3},{c:2},{kind:"gift",box:"#e2557f",rib:"#ffd47a"},{kind:"gift",box:"#3d9bd9",rib:"#ffffff"},{kind:"gift",box:"#5cb85c",rib:"#ffffff"}],draw=()=>hero.innerHTML=cakeSVG(rs(),demo);draw();tm=setInterval(draw,3400);
-  const inp=h("input",{placeholder:"Tu código de acceso",maxlength:12,style:"text-transform:uppercase;text-align:center;letter-spacing:3px"}),err=h("p",{class:"err"});
-  const box=h("div",{class:"card hide"},[h("label",{},["Escribe el código que recibiste al crear tu pastel"]),inp,h("div",{style:"margin-top:12px"},[h("button",{onclick:async e=>{
-    if(!inp.value.trim())return;e.target.disabled=true;err.textContent="";
-    try{const r=await rpc("find_cake",{p_code:inp.value});if(!r){err.textContent="No encontramos ese código. Revísalo e inténtalo de nuevo.";e.target.disabled=false;return}
-      store.set("code:"+r,inp.value.trim().toUpperCase());location.hash=r}catch(x){err.textContent="Error: "+x.message;e.target.disabled=false}}},["Ver mi pastel 🎂"])]),err]);
-  app.replaceChildren(h("h1",{style:"text-align:center;font-size:42px"},["🎂 Pastelito"]),h("p",{class:"sub",style:"text-align:center"},["El pastel de cumpleaños donde tus seres queridos dejan velitas y regalos con mensajes secretos que solo puedes leer el día de tu cumpleaños."]),hero,
-    h("button",{class:"big",onclick:()=>location.hash="crear"},["🎂 No tengo un pastel · Crear uno"]),
-    h("button",{class:"big ghost",onclick:()=>{box.classList.toggle("hide");inp.focus()}},["🔑 Ya tengo mi código"]),box);
+  const rs = () => clean({tiers:1 + Math.random() * 3 | 0, sponge:rp(SPONGE), frost:rp(FROST), fstyle:rp(FST)[0], deco:rp(DEC)[0], dcol:rp(DECO), top:rp(TOP)[0], sprinkles:Math.random() > .4, text:rp(["Feliz cumple","Te quiero mucho","Felicidades","Para ti"])});
+  const hero = h("div", {class:"hero"}), demo = [{c:0},{c:1},{c:3},{c:2},{kind:"gift",box:"#e2557f",rib:"#ffd47a"},{kind:"gift",box:"#3d9bd9",rib:"#ffffff"},{kind:"gift",box:"#5cb85c",rib:"#ffffff"}];
+  const draw = () => hero.innerHTML = cakeSVG(rs(), demo); draw(); tm = setInterval(draw, 3600);
+  const inp = h("input", {placeholder:"Tu código de acceso", maxlength:12, "aria-label":"Código de acceso", style:"text-transform:uppercase;text-align:center;letter-spacing:.2em"}), err = h("p", {class:"err"});
+  const box = card([h("label", {}, ["Escribe el código que recibiste al crear tu pastel"]), inp, h("div", {style:"margin-top:12px"}, [h("button", {onclick:async e => {
+    const b = e.currentTarget; if (!inp.value.trim()) return; b.disabled = true; err.textContent = "";
+    try { const r = await rpc("find_cake", {p_code:inp.value}); if (!r) { err.textContent = "No encontramos ese código. Revísalo e inténtalo otra vez."; b.disabled = false; return }
+      store.set("code:" + r, inp.value.trim().toUpperCase()); location.hash = r } catch(x){ err.textContent = "Algo salió mal: " + x.message; b.disabled = false } }}, ["Ver mi pastel", ico("next")])]), err], "hide");
+  const steps = [["01","Diseñas tu pastel","Eliges pisos, sabor, cobertura, decoración y un mensaje. Lo ves tomar forma mientras lo armas."],["02","Compartes el enlace","Cada persona deja una velita o un regalo y firma su mensaje. Nadie, ni tú, puede leerlo antes de tiempo."],["03","Lo abres el día de tu cumpleaños","Entras con tu código personal y abres las sorpresas una por una. No desaparecen: puedes volver a leerlas."]];
+  app.replaceChildren(h("p", {class:"eye"}, ["Cumpleaños con mensajes secretos"]), h("h1", {}, ["Un pastel que guarda lo que tus personas quieren decirte"]),
+    h("p", {class:"lead"}, ["Diseña tu pastel y comparte el enlace. Quien lo reciba puede dejarte una velita o un regalo con un mensaje, y todo queda sellado hasta tu cumpleaños."]), hero,
+    h("div", {class:"cta"}, [h("button", {onclick:() => location.hash = "crear"}, [ico("cake"), "Crear mi pastel"]), h("button", {class:"ghost", onclick:() => { box.classList.toggle("hide"); inp.focus() }}, [ico("key"), "Ya tengo un código"])]), box,
+    h("h2", {}, ["Cómo funciona"]), ...steps.map(s => card([h("span", {class:"n"}, [s[0]]), h("div", {}, [h("h3", {}, [s[1]]), h("p", {}, [s[2]])])], "step")),
+    h("p", {class:"foot"}, ["Pastelito · hecho con cariño para celebrar a quienes queremos."]));
 }
 
 // ===== creador con vista previa en vivo =====
-function creator(){
-  const st={name:"",date:"",tiers:2,sponge:SPONGE[0],frost:FROST[0],fstyle:"gotas",deco:"perlas",dcol:"#ffffff",top:"cerezas",sprinkles:true,text:"¡Feliz cumple!",scene:"rosa"};
-  const t=new Date(),iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
-  let tab=0;const pv=h("div",{class:"card pv still"}),ttl=h("h1",{},["Tu pastel"]),stepper=h("div",{class:"stepper"}),body=h("div"),err=h("p",{class:"err"});
-  const draw=()=>{pv.innerHTML=cakeSVG(clean(st),[{c:0},{c:1},{c:2},{kind:"gift",box:"#e2557f",rib:"#ffd47a"},{kind:"gift",box:"#3d9bd9",rib:"#ffffff"}]);applyScene(st.scene);pv.classList.remove("bump");void pv.offsetWidth;pv.classList.add("bump")};
-  const set=(k,v)=>{st[k]=v;draw()};
-  const chips=(k,list)=>{const box=h("div",{class:"chips"});list.forEach(([v,l])=>{const b=h("button",{class:"chip"+(st[k]===v?" on":""),onclick:()=>{set(k,v);[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on")}},[l]);box.appendChild(b)});return box};
-  const colors=(k,pal)=>{const box=h("div",{class:"row"}),mark=()=>[...box.querySelectorAll(".sw")].forEach(x=>x.classList.toggle("on",x.dataset.c===st[k]));
-    pal.forEach(c=>box.appendChild(h("button",{class:"sw","data-c":c,style:"background:"+c,"aria-label":c,onclick:()=>{set(k,c);mark()}})));
-    box.appendChild(h("input",{type:"color",class:"cpick",value:st[k],"aria-label":"Color personalizado",oninput:e=>{set(k,e.target.value);mark()}}));mark();return box};
-  const L=x=>h("label",{},[x]);
-  const secs=[
-    ()=>h("div",{class:"card"},[L("¿Cómo se llama el festejado o festejada?"),h("input",{value:st.name,maxlength:24,placeholder:"Ej. Sofía",oninput:e=>{st.name=e.target.value;ttl.textContent=st.name?"Pastel de "+st.name:"Tu pastel"}}),L("¿Cuándo es el cumpleaños?"),h("input",{type:"date",value:st.date,min:iso,onchange:e=>st.date=e.target.value}),h("small",{},["Las velitas se podrán abrir ese día, ni un día antes."])]),
-    ()=>h("div",{class:"card"},[L("Pisos"),chips("tiers",[[1,"1 piso"],[2,"2 pisos"],[3,"3 pisos"]]),L("Sabor (color del bizcocho)"),colors("sponge",SPONGE),L("Color de la cobertura"),colors("frost",FROST),L("Estilo de cobertura"),chips("fstyle",FST)]),
-    ()=>h("div",{class:"card"},[L("Adorno del pastel"),chips("deco",DEC),L("Color del adorno"),colors("dcol",DECO),L("Decoración de arriba"),chips("top",TOP),L("Chispas de colores"),chips("sprinkles",[[true,"✨ Con chispas"],[false,"Sin chispas"]]),L("Mensaje sobre el pastel"),h("input",{value:st.text,maxlength:18,placeholder:"¡Feliz cumple!",oninput:e=>set("text",e.target.value)})]),
-    ()=>h("div",{class:"card"},[L("Ambiente de tu pastel"),chips("scene",Object.entries(SC).map(([k,v])=>[k,v[3]])),h("small",{},["Así se verá la página cuando abras tus velitas."])])];
-  function render(){
-    stepper.replaceChildren(...["🎂 Datos","🍰 Pastel","🎨 Decorar","🌈 Ambiente"].map((x,i)=>h("button",{class:i===tab?"":"ghost",onclick:()=>{tab=i;render()}},[x])));
-    const last=tab===3,nav=h("div",{class:"row"},[tab?h("button",{class:"ghost",onclick:()=>{tab--;render()}},["← Atrás"]):h("span"),
-      h("button",{onclick:last?create:()=>{tab++;render()}},[last?"Crear mi pastel 🎉":"Siguiente →"])]);
-    body.replaceChildren(secs[tab](),nav);
-  }
-  async function create(e){
-    if(!st.name.trim()||!st.date){tab=0;render();err.textContent="Falta el nombre o la fecha del cumpleaños.";return}
-    e.target.disabled=true;err.textContent="";
-    try{const r=await rpc("create_cake",{p_name:st.name,p_birthday:st.date,p_style:clean(st)});store.set("code:"+r.id,r.owner_code);S.fresh=r.owner_code;S.freshId=r.id;location.hash=r.id}
-    catch(x){err.textContent=/past_date/.test(x.message)?"La fecha ya pasó, elige una de hoy en adelante.":"No se pudo crear: "+x.message;e.target.disabled=false}
-  }
-  app.replaceChildren(h("a",{href:"#",style:"text-decoration:none"},["← Inicio"]),ttl,pv,stepper,body,err);draw();render();
-}
-
-// ===== velitas y regalos =====
-const IPAL=[...CANDLE,"#ffffff"];
-const norm=(m,ready)=>{const t=m.style||{};return m.kind==="gift"?{kind:"gift",box:hex(t.box,"#e2557f"),rib:hex(t.rib,"#ffd47a"),read:!!m.read,ready}:{kind:"candle",hex:hex(t.hex,CANDLE[(m.color|0)%5]),pat:["liso","rayas","puntos"].includes(t.pat)?t.pat:"liso",read:!!m.read,ready}};
-function itemSVG(f){
-  if(f.kind==="gift")return `<svg viewBox="-30 -64 60 70"><ellipse cy="2" rx="26" ry="4" fill="#0003"/><rect x="-20" y="-32" width="40" height="32" rx="3" fill="${f.box}"/><rect x="-5" y="-32" width="10" height="32" fill="${f.rib}"/><rect x="-20" y="-20" width="40" height="8" fill="${f.rib}" opacity=".9"/><rect x="-23" y="-42" width="46" height="11" rx="3" fill="${f.box}"/><rect x="-23" y="-42" width="46" height="11" rx="3" fill="#fff" opacity=".2"/><rect x="-5" y="-42" width="10" height="11" fill="${f.rib}"/><path d="M0-42C-18-62-28-44 0-42ZM0-42C18-62 28-44 0-42Z" fill="${f.rib}" stroke="#0002"/></svg>`;
-  const pt=f.pat==="rayas"?[50,36,22,8].map(y=>`<path d="M-7 ${-y}l14 -5" stroke="#fff" stroke-width="3" opacity=".75"/>`).join(""):f.pat==="puntos"?[48,32,16].map(y=>`<circle cy="${-y}" r="2.2" fill="#fff" opacity=".85"/>`).join(""):"";
-  return `<svg viewBox="-24 -90 48 94"><ellipse cy="2" rx="16" ry="3" fill="#0003"/><rect x="-7" y="-60" width="14" height="60" rx="3" fill="${f.hex}"/><rect x="-4" y="-60" width="3" height="60" fill="#fff" opacity=".4"/>${pt}<path d="M0-60v-6" stroke="#333" stroke-width="2"/><path class="flame" d="M0-88q10 14 0 26q-10-12 0-26z" fill="#ffb703"/></svg>`}
 function mkChips(o,k,list,cb){const box=h("div",{class:"chips"});list.forEach(([v,l])=>{const b=h("button",{class:"chip"+(o[k]===v?" on":""),onclick:()=>{o[k]=v;[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");cb()}},[l]);box.appendChild(b)});return box}
 function mkColors(o,k,pal,cb){const box=h("div",{class:"row"}),mark=()=>[...box.querySelectorAll(".sw")].forEach(x=>x.classList.toggle("on",x.dataset.c===o[k]));
-  pal.forEach(c=>box.appendChild(h("button",{class:"sw","data-c":c,style:"background:"+c,"aria-label":c,onclick:()=>{o[k]=c;mark();cb()}})));
+  pal.forEach(c=>box.appendChild(h("button",{class:"sw","data-c":c,style:"background:"+c,"aria-label":"Color "+c,onclick:()=>{o[k]=c;mark();cb()}})));
   box.appendChild(h("input",{type:"color",class:"cpick",value:o[k],"aria-label":"Color personalizado",oninput:e=>{o[k]=e.target.value;mark();cb()}}));mark();return box}
-function giftForm(id,c){
-  const f={kind:"candle",hex:CANDLE[0],pat:"liso",box:"#e2557f",rib:"#ffd47a"},L=x=>h("label",{},[x]);
-  const pv=h("div",{class:"ipv"}),opts=h("div"),msg=h("p",{class:"err"});
-  const from=h("input",{placeholder:"Tu nombre",maxlength:24}),text=h("textarea",{rows:4,placeholder:"Escribe lo que quieras decirle…",maxlength:280});
-  const send=h("button",{onclick:async()=>{
-    if(!from.value.trim()||!text.value.trim()){msg.textContent="Falta tu nombre o tu mensaje.";return}
-    send.disabled=true;msg.textContent="";
-    try{await rpc("add_candle",{p_cake:id,p_author:from.value,p_body:text.value,p_kind:f.kind,p_style:f.kind==="gift"?{box:f.box,rib:f.rib}:{hex:f.hex,pat:f.pat}});
-      await load(id);scrollTo({top:0,behavior:"smooth"});burst(innerWidth/2,innerHeight/3,100);
-      app.prepend(h("div",{class:"card"},[f.kind==="gift"?"🎁 ¡Listo! Tu regalo ya está junto al pastel de "+c.name+". Solo podrá abrirlo el día de su cumpleaños.":"🕯️ ¡Listo! Tu velita ya está en el pastel de "+c.name+". Solo podrá leerla el día de su cumpleaños."]))}
-    catch(e){msg.textContent="No se pudo enviar: "+e.message;send.disabled=false}}},[""]);
-  const R=()=>{pv.innerHTML=itemSVG(f);send.textContent=f.kind==="gift"?"Dejar regalo 🎁":"Poner velita 🕯️";
-    opts.replaceChildren(...(f.kind==="gift"?[L("Color de la caja"),mkColors(f,"box",IPAL,R),L("Color del moño"),mkColors(f,"rib",IPAL,R)]:[L("Color de la velita"),mkColors(f,"hex",IPAL,R),L("Diseño"),mkChips(f,"pat",[["liso","Liso"],["rayas","Rayas"],["puntos","Puntos"]],R)]))};
-  const card=h("div",{class:"card"},[h("b",{},["Deja una sorpresa para "+c.name]),h("p",{class:"sub"},["Elige qué quieres dejar en su pastel y personalízalo."]),mkChips(f,"kind",[["candle","🕯️ Velita"],["gift","🎁 Regalo"]],R),pv,opts,L("Tu nombre (para que "+c.name+" sepa quién la dejó)"),from,L("Tu mensaje"),text,h("div",{style:"margin-top:14px"},[send]),msg]);
-  R();return card}
+function creator(){
+  const st = {name:"", date:"", tiers:2, sponge:SPONGE[0], frost:FROST[0], fstyle:"gotas", deco:"perlas", dcol:"#ffffff", top:"cerezas", sprinkles:true, text:"Feliz cumple", scene:"rosa"};
+  const t = new Date(), iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  let tab = 0; const pv = h("div", {class:"card pv still"}), ttl = h("h1", {}, ["Diseña tu pastel"]), seg = h("div", {class:"seg"}), body = h("div"), err = h("p", {class:"err"});
+  const demo = [{c:0},{c:1},{c:2},{kind:"gift",box:"#e2557f",rib:"#ffd47a"},{kind:"gift",box:"#3d9bd9",rib:"#ffffff"}];
+  const draw = () => { pv.innerHTML = '<div class="hero">' + cakeSVG(clean(st), demo) + '</div>'; applyScene(st.scene); pv.classList.remove("bump"); void pv.offsetWidth; pv.classList.add("bump") };
+  const set = (k, v) => { st[k] = v; draw() }, L = x => h("label", {}, [x]);
+  const secs = [
+    () => card([L("Nombre del festejado o la festejada"), h("input", {value:st.name, maxlength:24, placeholder:"Ej. Sofía", oninput:e => st.name = e.target.value}), L("Fecha de cumpleaños"), h("input", {type:"date", value:st.date, min:iso, onchange:e => st.date = e.target.value}), h("p", {class:"hint"}, ["Las sorpresas se abren ese día, ni uno antes."])]),
+    () => card([L("Pisos"), mkChips(st, "tiers", [[1,"1 piso"],[2,"2 pisos"],[3,"3 pisos"]], draw), L("Sabor (color del bizcocho)"), mkColors(st, "sponge", SPONGE, draw), L("Color de la cobertura"), mkColors(st, "frost", FROST, draw), L("Acabado de la cobertura"), mkChips(st, "fstyle", FST, draw)]),
+    () => card([L("Adorno lateral"), mkChips(st, "deco", DEC, draw), L("Color del adorno"), mkColors(st, "dcol", DECO, draw), L("Decoración superior"), mkChips(st, "top", TOP, draw), L("Chispas de colores"), mkChips(st, "sprinkles", [[true,"Con chispas"],[false,"Sin chispas"]], draw), L("Mensaje en la tarjeta del plato"), h("input", {value:st.text, maxlength:18, placeholder:"Feliz cumple", oninput:e => set("text", e.target.value)})]),
+    () => card([L("Ambiente"), mkChips(st, "scene", Object.entries(SC).map(([k, v]) => [k, v[3]]), draw), h("p", {class:"hint"}, ["Así se verá la página cuando abras tus sorpresas."])])];
+  function render(){
+    seg.replaceChildren(...["Datos","Pastel","Decoración","Ambiente"].map((x, i) => h("button", {class:i === tab ? "on" : "", onclick:() => { tab = i; render() }}, [x])));
+    const last = tab === 3, nav = h("div", {class:"row sp"}, [tab ? h("button", {class:"ghost", onclick:() => { tab--; render() }}, [ico("back"), "Atrás"]) : h("span"),
+      h("button", {onclick:last ? create : () => { tab++; render() }}, last ? [ico("cake"), "Crear mi pastel"] : ["Siguiente", ico("next")])]);
+    body.replaceChildren(secs[tab](), nav);
+  }
+  async function create(e){
+    const b = e.currentTarget;
+    if (!st.name.trim() || !st.date) { tab = 0; render(); err.textContent = "Faltan el nombre o la fecha del cumpleaños."; return }
+    b.disabled = true; err.textContent = "";
+    try { const r = await rpc("create_cake", {p_name:st.name, p_birthday:st.date, p_style:clean(st)}); store.set("code:" + r.id, r.owner_code); S.fresh = r.owner_code; S.freshId = r.id; location.hash = r.id }
+    catch(x){ err.textContent = /past_date/.test(x.message) ? "Esa fecha ya pasó. Elige una de hoy en adelante." : "No pudimos crear el pastel: " + x.message; b.disabled = false }
+  }
+  app.replaceChildren(h("a", {href:"#", class:"back"}, [ico("back"), "Inicio"]), ttl, pv, seg, body, err); draw(); render();
+}
+
+// ===== velitas y regalos (formulario del invitado) =====
+function giftForm(id, c){
+  const f = {kind:"candle", hex:CANDLE[0], pat:"liso", box:"#e2557f", rib:"#ffd47a"}, L = x => h("label", {}, [x]);
+  const pv = h("div", {class:"ipv"}), opts = h("div"), msg = h("p", {class:"err"});
+  const from = h("input", {placeholder:"Tu nombre", maxlength:24}), text = h("textarea", {rows:4, placeholder:"Escribe lo que quieras decirle…", maxlength:280});
+  const send = h("button", {onclick:async () => {
+    if (!from.value.trim() || !text.value.trim()) { msg.textContent = "Falta tu nombre o tu mensaje."; return }
+    send.disabled = true; msg.textContent = "";
+    try { await rpc("add_candle", {p_cake:id, p_author:from.value, p_body:text.value, p_kind:f.kind, p_style:f.kind === "gift" ? {box:f.box, rib:f.rib} : {hex:f.hex, pat:f.pat}});
+      const k = f.kind; await load(id); scrollTo({top:0, behavior:"smooth"}); burst(innerWidth / 2, innerHeight / 3, 90);
+      toast(k === "gift" ? "Tu regalo ya está junto al pastel. " + c.name + " lo verá el día de su cumpleaños." : "Tu velita ya está en el pastel. " + c.name + " la verá el día de su cumpleaños.") }
+    catch(e){ msg.textContent = "No se pudo enviar: " + e.message; send.disabled = false } }}, [ico("send"), "Enviar"]);
+  const R = () => { pv.innerHTML = itemSVG(f); send.lastChild.nodeValue = f.kind === "gift" ? "Dejar regalo" : "Colocar velita";
+    opts.replaceChildren(...(f.kind === "gift" ? [L("Color de la caja"), mkColors(f, "box", IPAL, R), L("Color del moño"), mkColors(f, "rib", IPAL, R)] : [L("Color de la velita"), mkColors(f, "hex", IPAL, R), L("Diseño"), mkChips(f, "pat", [["liso","Liso"],["rayas","Rayas"],["puntos","Puntos"]], R)])) };
+  const k = card([h("h3", {}, ["Deja algo para " + c.name]), h("p", {class:"hint", style:"margin:0 0 14px"}, ["Elige una velita o un regalo, personalízalo y escríbele un mensaje. Solo podrá leerlo el día de su cumpleaños."]), mkChips(f, "kind", [["candle","Velita"],["gift","Regalo"]], R), pv, opts, L("Tu nombre, para que " + c.name + " sepa quién lo dejó"), from, L("Tu mensaje"), text, h("div", {style:"margin-top:16px"}, [send]), msg]);
+  R(); return k;
+}
 
 // ===== ver pastel (invitado o dueño) =====
 async function load(id){
-  app.replaceChildren(h("p",{class:"sub"},["Cargando…"]));
-  try{
-    const c=await rpc("get_cake",{p_id:id});
-    if(!c){app.replaceChildren(h("h1",{},["Pastel no encontrado"]),h("a",{href:"#"},["← Inicio"]));return}
-    S.id=id;S.cake=c;S.st=clean(c.style);S.code=store.get("code:"+id);S.msgs=null;S.done=false;applyScene(S.st.scene);
-    if(S.code&&isOpen(c)){try{S.msgs=await rpc("get_candles",{p_cake:id,p_code:S.code})}catch(e){if(/bad_code/.test(e.message)){store.del("code:"+id);S.code=null}}}
+  app.replaceChildren(h("p", {class:"lead"}, ["Cargando tu pastel…"]));
+  try {
+    const c = await rpc("get_cake", {p_id:id});
+    if (!c) { app.replaceChildren(h("h1", {}, ["No encontramos este pastel"]), h("p", {class:"lead"}, ["Revisa que el enlace esté completo."]), h("a", {href:"#", class:"back"}, [ico("back"), "Volver al inicio"])); return }
+    S.id = id; S.cake = c; S.st = clean(c.style); S.code = store.get("code:" + id); S.msgs = null; S.done = false; applyScene(S.st.scene);
+    if (S.code && isOpen(c)) { try { S.msgs = await rpc("get_candles", {p_cake:id, p_code:S.code}) } catch(e){ if (/bad_code/.test(e.message)) { store.del("code:" + id); S.code = null } } }
     view();
-  }catch(e){app.replaceChildren(h("p",{class:"err"},["Error: "+e.message]),h("a",{href:"#"},["← Inicio"]))}
+  } catch(e){ app.replaceChildren(h("p", {class:"err"}, ["No pudimos cargar el pastel: " + e.message]), h("a", {href:"#", class:"back"}, [ico("back"), "Inicio"])) }
 }
 function congrats(){
-  rain();setTimeout(rain,1500);
-  modal([h("h2",{},["🎉 ¡Felicidades, "+S.cake.name+"!"]),h("p",{class:"body"},["Abriste todas tus sorpresas. Cada una es un cariño que alguien guardó solo para ti en tu día. Que este año sea tan bonito como tu pastel."]),h("p",{class:"sub"},["Con cariño, Pastelito 🎂"])],[["Cerrar 💖"]]);
+  rain(); setTimeout(rain, 1500);
+  modal([h("div", {class:"from"}, ["Pastelito"]), h("p", {class:"body"}, ["Feliz cumpleaños, " + S.cake.name + "."]), h("p", {class:"hint", style:"margin-top:14px"}, ["Ya abriste todas las sorpresas. Cada mensaje lo escribió alguien pensando en ti."])], [["Cerrar"]]);
 }
-function openCandle(i,ev){
-  const m=S.msgs&&S.msgs[i];if(!m)return;
-  if(ev)burst(ev.clientX,ev.clientY,55);
-  const g=document.querySelector(`[data-i="${i}"]`);
-  if(!m.read){m.read=true;rpc("mark_read",{p_cake:S.id,p_code:S.code,p_candle:m.id}).catch(()=>{});if(g){g.classList.add("out");g.classList.remove("ready")}cnt()}
-  const after=()=>{if(S.msgs.every(x=>x.read)&&!S.done){S.done=true;setTimeout(congrats,350)}};
-  const nxt=S.msgs.findIndex(x=>!x.read);
-  modal([h("div",{class:"from"},[(m.kind==="gift"?"🎁 Regalo de: ":"💌 De: ")+m.author]),h("p",{class:"body"},[m.body])],[["Cerrar",after,1]].concat(nxt>=0?[["Siguiente ▶",()=>openCandle(nxt)]]:[]));
+function openCandle(i, ev){
+  const m = S.msgs && S.msgs[i]; if (!m) return;
+  if (ev) burst(ev.clientX, ev.clientY, 55);
+  const g = document.querySelector(`[data-i="${i}"]`);
+  if (!m.read) { m.read = true; rpc("mark_read", {p_cake:S.id, p_code:S.code, p_candle:m.id}).catch(() => {}); if (g) { g.classList.add("out", "just"); g.classList.remove("ready") } cnt() }
+  const after = () => { if (S.msgs.every(x => x.read) && !S.done) { S.done = true; setTimeout(congrats, 350) } };
+  const nxt = S.msgs.findIndex(x => !x.read);
+  modal([h("div", {class:"from"}, [(m.kind === "gift" ? "Un regalo de " : "Una velita de ") + m.author]), h("p", {class:"body"}, [m.body])], [["Cerrar", after, 1]].concat(nxt >= 0 ? [["Siguiente", () => openCandle(nxt), 0, "next"]] : []));
 }
-function cnt(){const e=document.getElementById("cnt");if(e&&S.msgs)e.textContent="Leídas "+S.msgs.filter(x=>x.read).length+" de "+S.msgs.length}
+function cnt(){ const e = document.getElementById("cnt"); if (e && S.msgs) e.textContent = "Abiertas " + S.msgs.filter(x => x.read).length + " de " + S.msgs.length }
 function view(){
-  const c=S.cake,id=S.id,open=isOpen(c),d=days(c),owner=!!S.code,live=owner&&open&&S.msgs;
-  const cs=live?S.msgs.map(m=>norm(m,true)):(c.items||(c.colors||[]).map(x=>({color:x}))).map(x=>norm(x,false));
-  const wrap=h("div",{class:"hero"});wrap.innerHTML=cakeSVG(S.st,cs);
-  if(live)wrap.querySelectorAll("[data-i]").forEach(g=>g.onclick=ev=>openCandle(+g.dataset.i,ev));
-  const fresh=S.freshId===id?S.fresh:null,kids=[];
-  if(fresh)kids.push(h("div",{class:"card"},[h("b",{},["🔑 ¡Pastel creado! Guarda tu código de acceso"]),h("div",{class:"code"},[fresh]),
-    h("small",{},["Con este código entrarás a abrir tus velitas desde cualquier dispositivo. Guárdalo y no lo compartas. A tus amigos mándales solo el enlace."]),
-    h("div",{style:"margin-top:10px"},[h("button",{class:"ghost",onclick:e=>{navigator.clipboard&&navigator.clipboard.writeText(fresh).then(()=>e.target.textContent="¡Código copiado!")}},["Copiar código"])])]));
-  if(owner){
-    if(!open)kids.push(h("div",{class:"card"},[h("b",{},["🔒 "+c.candles+(c.candles===1?" sorpresa sellada":" sorpresas selladas")]),h("p",{class:"sub"},["Podrás abrirlas el "+c.birthday+". ¡No se vale espiar!"]),
-      h("button",{class:"ghost",onclick:e=>e.target.textContent="🔑 "+S.code},["🔑 Ver mi código"])]));
-    else if(live)kids.push(h("div",{class:"card"},[h("p",{class:"sub",id:"cnt"}),h("p",{class:"sub"},[S.msgs.length?"Toca una velita o un regalo para leer su mensaje. No desaparecen: puedes releerlos cuando quieras.":"Aún nadie dejó velitas."]),
-      S.msgs.length?h("button",{onclick:()=>{const n=S.msgs.findIndex(x=>!x.read);n>=0?openCandle(n):congrats()}},[S.msgs.every(x=>x.read)?"🎊 Ver felicitación":"💌 Abrir siguiente sorpresa"]):h("span")]));
-  }else{
-    if(d<0)kids.push(h("div",{class:"card"},["Este cumpleaños ya pasó, ya no se pueden dejar sorpresas."]));
-    else kids.push(giftForm(id,c),h("small",{},["Tu mensaje queda oculto hasta el cumpleaños: ni "+c.name+" puede leerlo antes."]));
-    kids.push(h("p",{},[h("a",{href:"#",style:"font-size:13px;color:var(--mute)"},["¿Eres "+c.name+"? Entra con tu código"])]));
+  const c = S.cake, id = S.id, open = isOpen(c), d = days(c), owner = !!S.code, live = owner && open && S.msgs;
+  const cs = live ? S.msgs.map(m => norm(m, true)) : (c.items || (c.colors || []).map(x => ({color:x}))).map(x => norm(x, false));
+  const wrap = h("div", {class:"hero"}); wrap.innerHTML = cakeSVG(S.st, cs);
+  if (live) wrap.querySelectorAll("[data-i]").forEach(g => g.onclick = ev => openCandle(+g.dataset.i, ev));
+  const fresh = S.freshId === id ? S.fresh : null, kids = [];
+  if (fresh) kids.push(card([h("h3", {}, ["Guarda tu código de acceso"]), h("div", {class:"code"}, [fresh]), h("p", {class:"hint"}, ["Con él entrarás a abrir tus sorpresas desde cualquier dispositivo. No lo compartas: a tus amigos solo mándales el enlace."]),
+    h("div", {style:"margin-top:14px"}, [h("button", {class:"ghost", onclick:e => { const b = e.currentTarget; navigator.clipboard && navigator.clipboard.writeText(fresh).then(() => b.lastChild.nodeValue = "Código copiado") }}, [ico("copy"), "Copiar código"])])]));
+  if (owner) {
+    if (!open) kids.push(card([h("div", {class:"row2"}, [ico("lock"), h("h3", {style:"margin:0"}, [c.candles + (c.candles === 1 ? " sorpresa sellada" : " sorpresas selladas")])]), h("p", {class:"hint"}, ["Se podrán abrir el " + fmt(c.birthday) + ". Mientras tanto, nadie puede leerlas."]),
+      h("div", {style:"margin-top:14px"}, [h("button", {class:"ghost", onclick:e => e.currentTarget.lastChild.nodeValue = "Tu código: " + S.code}, [ico("key"), "Ver mi código"])])]));
+    else if (live) kids.push(card([h("h3", {id:"cnt", style:"margin:0"}), h("p", {class:"hint"}, [S.msgs.length ? "Toca una velita o un regalo para leer su mensaje. No desaparecen: puedes releerlos cuando quieras." : "Todavía nadie dejó sorpresas."]),
+      S.msgs.length ? h("div", {style:"margin-top:14px"}, [h("button", {onclick:() => { const n = S.msgs.findIndex(x => !x.read); n >= 0 ? openCandle(n) : congrats() }}, [ico("gift"), S.msgs.every(x => x.read) ? "Ver el mensaje final" : "Abrir la siguiente sorpresa"])]) : h("span")]));
+  } else {
+    if (d < 0) kids.push(card(["Este cumpleaños ya pasó, así que ya no se pueden dejar sorpresas."]));
+    else kids.push(giftForm(id, c), h("p", {class:"hint"}, ["Tu mensaje queda oculto hasta el cumpleaños: ni " + c.name + " puede leerlo antes."]));
+    kids.push(h("p", {}, [h("a", {href:"#", style:"font-size:13px;color:var(--mute)"}, ["¿Eres " + c.name + "? Entra con tu código"])]));
   }
-  const share=h("button",{class:"ghost",onclick:()=>{
-    if(!/^https?:$/.test(location.protocol)){share.textContent="⚠️ Primero sube la app a internet (GitHub Pages) para tener un enlace";return}
-    const u=location.href.split("#")[0]+"#"+id,mobile=/Android|iPhone|iPad/i.test(navigator.userAgent);
-    const copy=()=>navigator.clipboard.writeText(u).then(()=>share.textContent="¡Enlace copiado!",()=>share.textContent=u);
-    try{mobile&&navigator.share?navigator.share({title:"Pastel de "+c.name,url:u}).catch(()=>{}):copy()}catch(e){copy()}}},["📤 Compartir enlace"]);
-  const status=open?"🎉 ¡Es el día! Las sorpresas ya se pueden abrir.":d===1?"Falta 1 día para abrir las sorpresas":"Faltan "+d+" días para abrir las sorpresas";
-  app.replaceChildren(h("a",{href:"#",style:"text-decoration:none"},["← Inicio"]),h("h1",{},["Pastel de "+c.name]),h("p",{class:"count"},[status]),wrap,...kids,h("div",{style:"margin-top:16px"},[share]));
+  const share = h("button", {class:"ghost", onclick:() => {
+    if (!/^https?:$/.test(location.protocol)) { share.lastChild.nodeValue = "Primero publica la app en internet para tener un enlace"; return }
+    const u = location.href.split("#")[0] + "#" + id, mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+    const copy = () => navigator.clipboard.writeText(u).then(() => share.lastChild.nodeValue = "Enlace copiado", () => share.lastChild.nodeValue = u);
+    try { mobile && navigator.share ? navigator.share({title:"Pastel de " + c.name, url:u}).catch(() => {}) : copy() } catch(e){ copy() } }}, [ico("share"), "Compartir enlace"]);
+  const status = open ? "Hoy se abren las sorpresas" : d === 1 ? "Mañana se abren las sorpresas" : "Faltan " + d + " días para abrir las sorpresas";
+  app.replaceChildren(h("a", {href:"#", class:"back"}, [ico("back"), "Inicio"]), h("h1", {}, ["Pastel de " + c.name]), h("span", {class:"pill"}, [ico(open ? "cake" : "lock"), status]), wrap, ...kids, h("div", {style:"margin-top:16px"}, [share]));
   cnt();
-  const ck=id+(fresh?"f":"")+(open&&owner?"o":"");if((fresh||(open&&owner))&&S.cel!==ck){S.cel=ck;setTimeout(rain,600)}
+  const ck = id + (fresh ? "f" : "") + (open && owner ? "o" : ""); if ((fresh || (open && owner)) && S.cel !== ck) { S.cel = ck; setTimeout(rain, 600) }
 }
 
-function route(){clearInterval(tm);document.querySelectorAll(".ov").forEach(x=>x.remove());applyScene(null);const id=location.hash.slice(1);if(!id)landing();else if(id==="crear")creator();else load(id)}
-addEventListener("hashchange",route);
-if(SUPABASE_URL.includes("TU-PROYECTO")||SUPABASE_KEY.startsWith("TU_"))app.replaceChildren(h("h1",{},["Falta configurar"]),h("p",{class:"sub"},["Edita SUPABASE_URL y SUPABASE_KEY en index.html."]));
+function route(){ clearInterval(tm); document.querySelectorAll(".ov").forEach(x => x.remove()); applyScene(null); scrollTo(0, 0); const id = location.hash.slice(1); if (!id) landing(); else if (id === "crear") creator(); else load(id) }
+addEventListener("hashchange", route);
+if (SUPABASE_URL.includes("TU-PROYECTO") || SUPABASE_KEY.startsWith("TU_")) app.replaceChildren(h("h1", {}, ["Falta configurar"]), h("p", {class:"lead"}, ["Edita SUPABASE_URL y SUPABASE_KEY en index.html."]));
 else route();
 </script>
 </body>
